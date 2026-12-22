@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Projects Registry — Single source of truth for:
+   1) The homepage projects list (#projects-list)
+   2) The navbar "Projects" dropdown (#projects-dropdown-menu) on every page
+
+   To add a new project:
+   - Append an object to window.PROJECTS below
+   - Create /<slug>/index.html for its dedicated page
+   ========================================================================== */
+
+window.PROJECTS = [
+  {
+    id: 'stlker-desktop',
+    slug: 'stlker',
+    name: 'STLker Desktop',
+    version: 'v1.0.0',
+    hasVersionJson: true,
+    price: '$17',
+    specs: 'Windows 10/11 (64-bit) · 6.7 MB · 100% Offline',
+    shortDesc: {
+      en: 'Offline 3D model explorer for Windows',
+      ru: 'Офлайн-проводник 3D-моделей для Windows',
+    },
+    description: {
+      en: 'Fast offline 3D model explorer and file manager for Windows. Supports 16+ 3D & CAD formats with instant thumbnails, dual-pane view, filament weight estimator, G-code layer inspector, and 1-click slicer launch.',
+      ru: 'Быстрый офлайн-проводник и менеджер 3D-моделей для Windows. Поддерживает 16+ 3D и CAD форматов: мгновенные превью, двухпанельный режим, расчёт веса филамента, инспектор G-code и запуск слайсера в 1 клик.',
+    },
+    image: 'stlker/img/cover.jpg',
+    icon: 'stlker/img/logo.jpg',
+    buyUrl: 'https://daticho4.gumroad.com/l/stlker-desktop',
+    ctaOpen: { en: 'Learn more →', ru: 'Подробнее →' },
+    ctaBuy: { en: 'Buy on Gumroad · $17', ru: 'Купить на Gumroad · $17' },
+  },
+  {
+    id: 'stlker-web',
+    slug: 'stlker-web',
+    name: 'STLker Web',
+    version: 'Free Trial',
+    hasVersionJson: false,
+    price: 'Free',
+    specs: 'Browser (Chrome / Edge / Brave) · 100% Local · No Install',
+    shortDesc: {
+      en: 'Free browser trial of STLker',
+      ru: 'Бесплатная браузерная пробная версия',
+    },
+    description: {
+      en: 'Try STLker directly in your browser for free. Browse local folders of STL, 3MF, STEP, 3DM, and G-code files with zero uploads — the lightweight browser trial companion to STLker Desktop.',
+      ru: 'Попробуйте STLker прямо в браузере бесплатно. Просмотр локальных папок с STL, 3MF, STEP, 3DM и G-code без загрузки в облако — младший брат и пробная версия STLker Desktop.',
+    },
+    image: 'stlker-web/img/cover.jpg',
+    icon: 'stlker-web/img/logo.jpg',
+    buyUrl: 'stlker-web/app/',
+    buyIsInternal: true,
+    ctaOpen: { en: 'About Trial →', ru: 'О пробной версии →' },
+    ctaBuy: { en: 'Launch in Browser', ru: 'Запустить в браузере' },
+  },
+];
+
+(function () {
+  function getRoot() {
+    return document.documentElement.getAttribute('data-root') || '.';
+  }
+
+  function getActiveProjectId() {
+    return document.documentElement.getAttribute('data-project') || '';
+  }
+
+  function joinPath(root, rel) {
+    return `${root.replace(/\/$/, '')}/${rel.replace(/^\//, '')}`;
+  }
+
+  function renderDropdown(lang) {
+    const menu = document.getElementById('projects-dropdown-menu');
+    if (!menu) return;
+
+    const l = lang === 'ru' ? 'ru' : 'en';
+    const root = getRoot();
+    const activeId = getActiveProjectId();
+
+    const itemsHtml = window.PROJECTS.map((p) => {
+      const pageHref = joinPath(root, `${p.slug}/`);
+      const iconSrc = joinPath(root, p.icon);
+      const activeClass = p.id === activeId ? ' is-active' : '';
+      return `
+        <a href="${pageHref}" class="dropdown-item${activeClass}" role="menuitem">
+          <img src="${iconSrc}" alt="${p.name}" class="dropdown-item-icon" />
+          <span class="dropdown-item-info">
+            <span class="dropdown-item-name">${p.name}</span>
+            <span class="dropdown-item-sub">${p.shortDesc[l]}</span>
+          </span>
+        </a>
+      `;
+    }).join('');
+
+    const allHref = `${root.replace(/\/$/, '')}/`;
+    const allLabel = l === 'ru' ? 'Все проекты →' : 'All projects →';
+
+    menu.innerHTML = `
+      ${itemsHtml}
+      <div class="dropdown-footer">
+        <a href="${allHref}" class="dropdown-all-link" role="menuitem">${allLabel}</a>
+      </div>
+    `;
+  }
+
+  function renderProjectsList(lang) {
+    const container = document.getElementById('projects-list');
+    if (!container) return;
+
+    const l = lang === 'ru' ? 'ru' : 'en';
+    const root = getRoot();
+
+    container.innerHTML = window.PROJECTS.map((p) => {
+      const pageHref = joinPath(root, `${p.slug}/`);
+      const imgSrc = joinPath(root, p.image);
+      const iconSrc = joinPath(root, p.icon);
+      const secondaryHref = p.buyIsInternal ? joinPath(root, p.buyUrl) : p.buyUrl;
+      const secondaryAttrs = p.buyIsInternal ? '' : 'target="_blank" rel="noopener noreferrer"';
+
+      return `
+        <article class="project-row" data-project-id="${p.id}">
+          <a href="${pageHref}" class="project-thumb" aria-label="${p.name}">
+            <img src="${imgSrc}" alt="${p.name}" loading="eager" />
+          </a>
+          <div class="project-content">
+            <div>
+              <div class="project-header">
+                <img src="${iconSrc}" alt="${p.name}" class="project-app-icon" />
+                <div class="project-title-wrap">
+                  <h2 class="project-title"><a href="${pageHref}">${p.name}</a></h2>
+                  <span class="project-meta" data-version-for="${p.id}">${p.version}</span>
+                </div>
+              </div>
+              <p class="project-desc">${p.description[l]}</p>
+              <div class="project-specs">${p.specs}</div>
+            </div>
+            <div class="project-actions">
+              <a href="${pageHref}" class="btn btn-primary">${p.ctaOpen[l]}</a>
+              <a href="${secondaryHref}" ${secondaryAttrs} class="btn btn-secondary">${p.ctaBuy[l]}</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    // Auto-sync live version from <slug>/version.json
+    window.PROJECTS.forEach((p) => {
+      if (!p.hasVersionJson) return;
+      fetch(joinPath(root, `${p.slug}/version.json`))
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && data.version) {
+            const el = container.querySelector(`[data-version-for="${p.id}"]`);
+            if (el) el.textContent = `v${data.version}`;
+          }
+        })
+        .catch(() => {});
+    });
+  }
+
+  function initDropdownBehavior() {
+    const dropdown = document.querySelector('.nav-dropdown');
+    if (!dropdown) return;
+
+    const trigger = dropdown.querySelector('.dropdown-trigger');
+    const menu = dropdown.querySelector('.dropdown-menu');
+    if (!trigger || !menu) return;
+
+    function setOpen(open) {
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menu.classList.toggle('is-open', open);
+    }
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(!menu.classList.contains('is-open'));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target)) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', initDropdownBehavior);
+
+  document.addEventListener('langchange', (e) => {
+    renderDropdown(e.detail.lang);
+    renderProjectsList(e.detail.lang);
+  });
+})();

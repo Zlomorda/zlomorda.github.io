@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" data-title-key="page_title" data-root=".." data-project="stlker-web">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STLker Web — Free Browser Trial of STLker 3D Model Explorer</title>
+  <meta name="description" content="Try STLker right in your browser for free. Local offline 3D model explorer for STL, 3MF, STEP, 3DM, and G-code files — the browser companion and trial version of STLker Desktop." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zlomorda.github.io/stlker-web/" />
+  <meta property="og:title" content="STLker Web — Free Browser Trial of STLker" />
+  <meta property="og:description" content="Browse 16+ 3D &amp; CAD formats directly in your browser with zero uploads. Free trial companion to STLker Desktop." />
+  <meta property="og:image" content="https://zlomorda.github.io/stlker-web/img/cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/jpeg" href="./img/logo.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <link rel="stylesheet" href="../assets/css/stlker.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a href="../" class="nav-link hide-mobile">← Zlomorda</a>
+        <span class="brand-sep hide-mobile">/</span>
+        <a href="#top" class="brand">
+          <img src="./img/logo.jpg" alt="STLker Web" class="app-icon-sm" />
+          <span>STLker Web</span>
+        </a>
+      </div>
+
+      <div class="topbar-right">
+        <div class="nav-dropdown">
+          <button type="button" class="dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            <span data-i18n="nav_projects">Projects</span>
+            <svg class="dropdown-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="projects-dropdown-menu" class="dropdown-menu" role="menu"></div>
+        </div>
+        <a href="#compare" class="nav-link hide-mobile" data-i18n="nav_compare">Web vs Desktop</a>
+        <a href="../stlker/" class="nav-link hide-mobile">Desktop</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="ru" aria-pressed="false">RU</button>
+        </div>
+        <a href="./app/" class="btn btn-primary btn-sm" data-i18n="nav_launch">Launch Free</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="product-hero">
+      <div class="container">
+        <div class="product-meta-line">
+          <span data-i18n="meta_trial">Free Browser Trial</span> · v1.0 · Chrome / Edge / Brave · <span data-i18n="meta_local">100% Local (No Uploads)</span>
+        </div>
+
+        <h1 data-i18n="hero_title">Try STLker right in your browser — free.</h1>
+
+        <p class="product-lead" data-i18n="hero_lead">
+          The lightweight browser edition and free trial of STLker Desktop. Open your local folders of STL, 3MF, STEP, 3DM, and G-code files directly in Chrome or Edge — files never leave your computer.
+        </p>
+
+        <div class="product-cta">
+          <a href="./app/" class="btn btn-primary" data-i18n="hero_launch">Launch STLker Web →</a>
+          <a href="./STLker_v1.0.zip" download class="btn btn-secondary" data-i18n="hero_zip">Download Offline ZIP (6.3 MB)</a>
+          <a href="../stlker/" class="nav-link" data-i18n="hero_desktop_link">See STLker Desktop ($17) →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- What's in the Free Web Version -->
+    <section class="block">
+      <div class="container">
+        <p class="section-label" data-i18n="feat_label">Included in STLker Web (Free)</p>
+
+        <div class="features-grid">
+          <div class="feature-item">
+            <h3 data-i18n="f1_title">16+ 3D &amp; CAD Formats in Browser</h3>
+            <p data-i18n="f1_desc">
+              Full 3D viewer for .stl, .3mf, .gcode.3mf, .gcode, .step/.stp (OpenCASCADE WASM), .3dm (Rhino WASM), .obj, .glb/.gltf, .fbx, .ply, .dae, .usdz — plus embedded previews for Fusion 360, Inventor, SolidWorks, and KOMPAS-3D.
+            </p>
+          </div>
+
+          <div class="feature-item">
+            <h3 data-i18n="f2_title">100% Local — Zero Cloud Uploads</h3>
+            <p data-i18n="f2_desc">
+              Everything runs locally inside your browser tab using bundled Three.js and WebAssembly engines. Your models never leave your drive, and the offline ZIP works completely without internet.
+            </p>
+          </div>
+
+          <div class="feature-item">
+            <h3 data-i18n="f3_title">3D &amp; G-code Layer Preview</h3>
+            <p data-i18n="f3_desc">
+              Orbit, zoom, inspect dimensions (X × Y × Z) and polygon count, scrub through G-code layers with color-coded toolpaths, and capture custom thumbnail angles.
+            </p>
+          </div>
+
+          <div class="feature-item">
+            <h3 data-i18n="f4_title">Browser Cache &amp; _stlker_previews Export</h3>
+            <p data-i18n="f4_desc">
+              Thumbnails are cached in IndexedDB without touching your folders. Optionally export PNG previews into _stlker_previews subfolders (or ZIP in Firefox/Safari) with full read/write control.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Web vs Desktop Comparison -->
+    <section id="compare" class="block">
+      <div class="container">
+        <p class="section-label" data-i18n="cmp_label">STLker Web vs STLker Desktop</p>
+
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th data-i18n="cmp_col_feat">Feature</th>
+                <th data-i18n="cmp_col_web">STLker Web (Free Trial)</th>
+                <th data-i18n="cmp_col_desk">STLker Desktop ($17)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="r1_name">16+ 3D &amp; CAD formats + 3D &amp; G-code viewer</td>
+                <td><span class="cmp-yes">✓</span> <span data-i18n="r_yes">Included</span></td>
+                <td><span class="cmp-yes">✓</span> <span data-i18n="r_yes">Included</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="r2_name">_stlker_previews thumbnail export</td>
+                <td><span class="cmp-yes">✓</span> <span data-i18n="r2_web">Chromium browsers</span></td>
+                <td><span class="cmp-yes">✓</span> <span data-i18n="r2_desk">Native fast disk cache</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="r3_name">Dual-Pane File Manager (move, copy, rename, Recycle Bin + Ctrl+Z)</td>
+                <td><span class="cmp-no">—</span></td>
+                <td><span class="cmp-yes">✓</span> <span data-i18n="r_yes">Included</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="r4_name">1-Click Slicer Launch (Bambu, Orca, Prusa, Cura, Lychee, Chitubox)</td>
+                <td><span class="cmp-no">—</span></td>
+                <td><span class="cmp-yes">✓</span> <span data-i18n="r4_desk">Single &amp; batch</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="r5_name">Filament Weight Estimator (PLA, PETG, ABS, ASA, TPU)</td>
+                <td><span class="cmp-no">—</span></td>
+                <td><span class="cmp-yes">✓</span> <span data-i18n="r_yes">Included</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="r6_name">Global ★ Favorites, #tags, print notes &amp; Smart Search (Ctrl+K)</td>
+                <td><span class="cmp-no">—</span></td>
+                <td><span class="cmp-yes">✓</span> <span data-i18n="r_yes">Included</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="r7_name">Windows Explorer integration ("Open With → STLker", Drag &amp; Drop)</td>
+                <td><span class="cmp-no">—</span></td>
+                <td><span class="cmp-yes">✓</span> <span data-i18n="r7_desk">Native 6.7 MB app</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upgrade / Desktop CTA -->
+    <section class="block">
+      <div class="container">
+        <div class="buy-card">
+          <div>
+            <h2 data-i18n="up_title">Ready for the full Windows experience?</h2>
+            <p class="product-lead" style="margin-bottom:0;" data-i18n="up_desc">
+              If STLker Web helped you browse your library, upgrade to STLker Desktop for native speed, Dual-Pane file management, 1-click slicer launch, filament weight calculation, and global search.
+            </p>
+          </div>
+          <div class="buy-action">
+            <div class="buy-price">
+              <span class="buy-price-num">$17</span>
+              <span class="buy-price-term" data-i18n="up_term">one-time</span>
+            </div>
+            <a href="../stlker/" class="btn btn-primary" data-i18n="up_cta">Explore STLker Desktop →</a>
+            <a href="https://daticho4.gumroad.com/l/stlker-desktop" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="up_buy">Buy on Gumroad</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Browser Notes -->
+    <section class="block">
+      <div class="container">
+        <p class="section-label" data-i18n="faq_label">Browser Support</p>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span data-i18n="b1_q">Recommended browsers</span>
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-body">
+              <p data-i18n="b1_a">
+                Chrome, Microsoft Edge, Brave, Opera, Vivaldi, and Yandex Browser support the File System Access API — giving you direct writing to _stlker_previews, session restore after reload, and per-folder refresh.
+              </p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="b2_q">Firefox &amp; Safari</span>
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-body">
+              <p data-i18n="b2_a">
+                Folder browsing, 3D viewer, G-code, STEP, 3DM, and browser cache all work. Saving previews exports a _stlker_previews.zip archive, and folders must be re-selected after page reload.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Zlomorda · STLker Web</span>
+      <div class="footer-links">
+        <a href="../" data-i18n="footer_all">All Projects</a>
+        <a href="../stlker/">STLker Desktop</a>
+        <a href="https://daticho4.gumroad.com/l/stlker-desktop" target="_blank" rel="noopener noreferrer">Gumroad</a>
+        <a href="https://www.youtube.com/@layerandlayer" target="_blank" rel="noopener noreferrer">YouTube (@layerandlayer)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/projects.js"></script>
+  <script>
+    window.I18N.register({
+      en: {
+        page_title: 'STLker Web — Free Browser Trial of STLker 3D Model Explorer',
+        nav_projects: 'Projects',
+        nav_compare: 'Web vs Desktop',
+        nav_launch: 'Launch Free',
+        meta_trial: 'Free Browser Trial',
+        meta_local: '100% Local (No Uploads)',
+        hero_title: 'Try STLker right in your browser — free.',
+        hero_lead: 'The lightweight browser edition and free trial of STLker Desktop. Open your local folders of STL, 3MF, STEP, 3DM, and G-code files directly in Chrome or Edge — files never leave your computer.',
+        hero_launch: 'Launch STLker Web →',
+        hero_zip: 'Download Offline ZIP (6.3 MB)',
+        hero_desktop_link: 'See STLker Desktop ($17) →',
+        feat_label: 'Included in STLker Web (Free)',
+        f1_title: '16+ 3D & CAD Formats in Browser',
+        f1_desc: 'Full 3D viewer for .stl, .3mf, .gcode.3mf, .gcode, .step/.stp (OpenCASCADE WASM), .3dm (Rhino WASM), .obj, .glb/.gltf, .fbx, .ply, .dae, .usdz — plus embedded previews for Fusion 360, Inventor, SolidWorks, and KOMPAS-3D.',
+        f2_title: '100% Local — Zero Cloud Uploads',
+        f2_desc: 'Everything runs locally inside your browser tab using bundled Three.js and WebAssembly engines. Your models never leave your drive, and the offline ZIP works completely without internet.',
+        f3_title: '3D & G-code Layer Preview',
+        f3_desc: 'Orbit, zoom, inspect dimensions (X × Y × Z) and polygon count, scrub through G-code layers with color-coded toolpaths, and capture custom thumbnail angles.',
+        f4_title: 'Browser Cache & _stlker_previews Export',
+        f4_desc: 'Thumbnails are cached in IndexedDB without touching your folders. Optionally export PNG previews into _stlker_previews subfolders (or ZIP in Firefox/Safari) with full read/write control.',
+        cmp_label: 'STLker Web vs STLker Desktop',
+        cmp_col_feat: 'Feature',
+        cmp_col_web: 'STLker Web (Free Trial)',
+        cmp_col_desk: 'STLker Desktop ($17)',
+        r_yes: 'Included',
+        r1_name: '16+ 3D & CAD formats + 3D & G-code viewer',
+        r2_name: '_stlker_previews thumbnail export',
+        r2_web: 'Chromium browsers',
+        r2_desk: 'Native fast disk cache',
+        r3_name: 'Dual-Pane File Manager (move, copy, rename, Recycle Bin + Ctrl+Z)',
+        r4_name: '1-Click Slicer Launch (Bambu, Orca, Prusa, Cura, Lychee, Chitubox)',
+        r4_desk: 'Single & batch',
+        r5_name: 'Filament Weight Estimator (PLA, PETG, ABS, ASA, TPU)',
+        r6_name: 'Global ★ Favorites, #tags, print notes & Smart Search (Ctrl+K)',
+        r7_name: 'Windows Explorer integration ("Open With → STLker", Drag & Drop)',
+        r7_desk: 'Native 6.7 MB app',
+        up_title: 'Ready for the full Windows experience?',
+        up_desc: 'If STLker Web helped you browse your library, upgrade to STLker Desktop for native speed, Dual-Pane file management, 1-click slicer launch, filament weight calculation, and global search.',
+        up_term: 'one-time',
+        up_cta: 'Explore STLker Desktop →',
+        up_buy: 'Buy on Gumroad',
+        faq_label: 'Browser Support',
+        b1_q: 'Recommended browsers',
+        b1_a: 'Chrome, Microsoft Edge, Brave, Opera, Vivaldi, and Yandex Browser support the File System Access API — giving you direct writing to _stlker_previews, session restore after reload, and per-folder refresh.',
+        b2_q: 'Firefox & Safari',
+        b2_a: 'Folder browsing, 3D viewer, G-code, STEP, 3DM, and browser cache all work. Saving previews exports a _stlker_previews.zip archive, and folders must be re-selected after page reload.',
+        footer_all: 'All Projects',
+      },
+      ru: {
+        page_title: 'STLker Web — Бесплатная браузерная пробная версия STLker',
+        nav_projects: 'Проекты',
+        nav_compare: 'Web vs Desktop',
+        nav_launch: 'Открыть бесплатно',
+        meta_trial: 'Бесплатная пробная версия',
+        meta_local: '100% локально (без загрузок)',
+        hero_title: 'Попробуйте STLker прямо в браузере — бесплатно.',
+        hero_lead: 'Младший брат и бесплатная пробная версия STLker Desktop. Открывайте локальные папки с STL, 3MF, STEP, 3DM и G-code прямо в Chrome или Edge — ни один файл не покидает ваш компьютер.',
+        hero_launch: 'Запустить STLker Web →',
+        hero_zip: 'Скачать офлайн ZIP (6.3 МБ)',
+        hero_desktop_link: 'Смотреть STLker Desktop ($17) →',
+        feat_label: 'Что есть в STLker Web (Бесплатно)',
+        f1_title: '16+ 3D и CAD форматов в браузере',
+        f1_desc: 'Полноценный 3D-просмотр .stl, .3mf, .gcode.3mf, .gcode, .step/.stp (OpenCASCADE WASM), .3dm (Rhino WASM), .obj, .glb/.gltf, .fbx, .ply, .dae, .usdz и встроенные превью Fusion 360, Inventor, SolidWorks и КОМПАС-3D.',
+        f2_title: '100% локально — без загрузки в облако',
+        f2_desc: 'Всё работает прямо во вкладке браузера на локальных движках Three.js и WebAssembly. Модели остаются на вашем диске, а офлайн ZIP работает полностью без интернета.',
+        f3_title: '3D-просмотрщик и слои G-code',
+        f3_desc: 'Вращение, зум, точные габариты (X × Y × Z) и полигоны, ползунок слоёв G-code с раскраской линий и кнопка снятия превью с нужного ракурса.',
+        f4_title: 'Кэш браузера и экспорт _stlker_previews',
+        f4_desc: 'Превью хранятся в кэше IndexedDB без мусора на диске. При желании можно сохранить PNG-превью в подпапки _stlker_previews (или в ZIP в Firefox/Safari).',
+        cmp_label: 'STLker Web против STLker Desktop',
+        cmp_col_feat: 'Функция',
+        cmp_col_web: 'STLker Web (Бесплатно)',
+        cmp_col_desk: 'STLker Desktop ($17)',
+        r_yes: 'Есть',
+        r1_name: '16+ 3D и CAD форматов + 3D и G-code просмотрщик',
+        r2_name: 'Экспорт превью в _stlker_previews',
+        r2_web: 'Chromium-браузеры',
+        r2_desk: 'Быстрый нативный кэш',
+        r3_name: 'Двухпанельный менеджер (перенос, копирование, Корзина + Ctrl+Z)',
+        r4_name: 'Запуск слайсера в 1 клик (Bambu, Orca, Prusa, Cura, Lychee, Chitubox)',
+        r4_desk: 'По одной и пачкой',
+        r5_name: 'Калькулятор веса филамента (PLA, PETG, ABS, ASA, TPU)',
+        r6_name: 'Глобальное ★ Избранное, #теги, заметки и умный поиск (Ctrl+K)',
+        r7_name: 'Интеграция с Windows («Открыть с помощью → STLker», Drag & Drop)',
+        r7_desk: 'Нативное приложение 6.7 МБ',
+        up_title: 'Нужен максимум скорости и возможностей?',
+        up_desc: 'Если STLker Web помог разобраться с моделями, переходите на STLker Desktop: нативная скорость, двухпанельный менеджер файлов, запуск слайсера в 1 клик, расчёт веса пластика и глобальный поиск.',
+        up_term: 'разово',
+        up_cta: 'Подробнее о STLker Desktop →',
+        up_buy: 'Купить на Gumroad',
+        faq_label: 'Поддержка браузеров',
+        b1_q: 'Рекомендуемые браузеры',
+        b1_a: 'Chrome, Edge, Яндекс, Opera, Brave и Vivaldi поддерживают File System Access API — доступна прямая запись в _stlker_previews, «Продолжить вылазку» после F5 и обновление отдельных папок.',
+        b2_q: 'Firefox и Safari',
+        b2_a: 'Просмотр папок, 3D, G-code, STEP, 3DM и кэш браузера работают. Сохранение превью идёт через архив _stlker_previews.zip, а после перезагрузки страницы папку нужно выбрать заново.',
+        footer_all: 'Все проекты',
+      },
+    });
+    window.I18N.init();
+  </script>
+</body>
+</html>
