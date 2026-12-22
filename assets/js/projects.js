@@ -54,6 +54,28 @@ window.PROJECTS = [
     ctaOpen: { en: 'About Trial →', ru: 'О пробной версии →' },
     ctaBuy: { en: 'Launch in Browser', ru: 'Запустить в браузере' },
   },
+  {
+    id: 'meshripper-x',
+    slug: 'meshripper-x',
+    name: 'MeshRipper X',
+    version: 'v1.1.0 · Free',
+    hasVersionJson: false,
+    price: 'Free',
+    specs: 'Chrome Extension & Web · STL / 3MF · 100% Offline',
+    shortDesc: {
+      en: 'Split 3D models by color with seams & pins',
+      ru: 'Разделение 3D-моделей по цветам со швами и штифтами',
+    },
+    description: {
+      en: 'Free offline 3D model color splitter for Chrome and web. Paint STL files or import painted 3MF projects, add interlocking seams and alignment pins, and export ready-to-print parts with zero purge waste.',
+      ru: 'Бесплатный офлайн-инструмент для разделения 3D-моделей по цветам. Раскрашивайте STL или импортируйте 3MF, добавляйте швы и штифты и экспортируйте готовые детали без отходов на смену филамента.',
+    },
+    image: 'meshripper-x/img/cover.png',
+    icon: 'meshripper-x/img/logo.png',
+    buyUrl: 'https://chromewebstore.google.com/detail/ljmimfddllmgipfcbebbbepmhlapnnpm?utm_source=item-share-cb',
+    ctaOpen: { en: 'Learn more →', ru: 'Подробнее →' },
+    ctaBuy: { en: 'Chrome Web Store', ru: 'Chrome Web Store' },
+  },
 ];
 
 (function () {

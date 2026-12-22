@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" data-title-key="page_title" data-root=".." data-project="meshripper-x">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeshRipper X — 3D Model Color Splitter (Chrome Extension &amp; Web)</title>
+  <meta name="description" content="Free, 100% offline 3D tool to paint and split STL and 3MF models by color into separate printable parts with seams, alignment pins, and automatic mesh repair." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zlomorda.github.io/meshripper-x/" />
+  <meta property="og:title" content="MeshRipper X — Split 3D Models by Color With Zero Purge Waste" />
+  <meta property="og:description" content="Paint STL &amp; 3MF models, add interlocking seams and alignment pins, and export ready-to-print parts — free Chrome Extension &amp; offline web tool." />
+  <meta property="og:image" content="https://zlomorda.github.io/meshripper-x/img/cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" href="./img/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <link rel="stylesheet" href="../assets/css/stlker.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a href="../" class="nav-link hide-mobile">← Zlomorda</a>
+        <span class="brand-sep hide-mobile">/</span>
+        <a href="#top" class="brand">
+          <img src="./img/logo.png" alt="MeshRipper X" class="app-icon-sm" />
+          <span>MeshRipper X</span>
+        </a>
+      </div>
+
+      <div class="topbar-right">
+        <div class="nav-dropdown">
+          <button type="button" class="dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            <span data-i18n="nav_projects">Projects</span>
+            <svg class="dropdown-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="projects-dropdown-menu" class="dropdown-menu" role="menu"></div>
+        </div>
+        <a href="#features" class="nav-link hide-mobile" data-i18n="nav_features">Features</a>
+        <a href="#faq" class="nav-link hide-mobile">FAQ</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="ru" aria-pressed="false">RU</button>
+        </div>
+        <a href="https://chromewebstore.google.com/detail/ljmimfddllmgipfcbebbbepmhlapnnpm?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="nav_install">Chrome Extension</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="product-hero">
+      <div class="container">
+        <div class="product-meta-line">
+          <span data-i18n="meta_free">Free Chrome Extension &amp; Web Tool</span> · v1.1.0 · STL / 3MF · <span data-i18n="meta_offline">100% Offline</span>
+        </div>
+
+        <h1 data-i18n="hero_title">Split 3D models by color with zero purge waste.</h1>
+
+        <p class="product-lead" data-i18n="hero_lead">
+          Paint STL files or import pre-painted 3MF projects from Bambu Studio, OrcaSlicer, and PrusaSlicer — then split them into separate printable parts with interlocking seams, alignment pins, and automatic mesh repair.
+        </p>
+
+        <div class="product-cta">
+          <a href="https://chromewebstore.google.com/detail/ljmimfddllmgipfcbebbbepmhlapnnpm?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="hero_chrome">Install Chrome Extension (Free)</a>
+          <a href="./app/" class="btn btn-secondary" data-i18n="hero_web">Open in Browser →</a>
+          <span class="product-cta-note" data-i18n="hero_note">100% local · No Blender or Meshmixer required</span>
+        </div>
+
+        <div class="product-preview">
+          <img src="./img/cover.png" alt="MeshRipper X — Split 3D Models by Color" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="block">
+      <div class="container">
+        <p class="section-label" data-i18n="feat_label">Features</p>
+
+        <div class="features-grid">
+          <div class="feature-item">
+            <h3 data-i18n="f1_title">STL &amp; Painted 3MF Import</h3>
+            <p data-i18n="f1_desc">
+              Open binary/ASCII STL models or import painted 3MF projects directly — keeping existing color zones painted in Bambu Studio, OrcaSlicer, or PrusaSlicer.
+            </p>
+          </div>
+
+          <div class="feature-item">
+            <h3 data-i18n="f2_title">Fast 3D Painting &amp; Cut Paths</h3>
+            <p data-i18n="f2_desc">
+              Paint models right in the browser with up to 12 colors: Smart Fill by normal angle, Island Fill, 3D Brush &amp; Eraser, plus custom surface cut paths.
+            </p>
+          </div>
+
+          <div class="feature-item">
+            <h3 data-i18n="f3_title">Seam Styles &amp; Clearance Gaps</h3>
+            <p data-i18n="f3_desc">
+              Choose flat or interlocking seams with boundary smoothing to reduce stair-stepping, and set exact part-to-part tolerance gaps (0.01 mm – 0.60 mm) for a clean fit.
+            </p>
+          </div>
+
+          <div class="feature-item">
+            <h3 data-i18n="f4_title">Automatic Alignment Pins &amp; Sockets</h3>
+            <p data-i18n="f4_desc">
+              Generate cylindrical, square, or triangular connectors automatically — embedded directly on the part or exported as separate dowels with custom tolerances.
+            </p>
+          </div>
+
+          <div class="feature-item">
+            <h3 data-i18n="f5_title">X-Ray &amp; Explode Preview</h3>
+            <p data-i18n="f5_desc">
+              Inspect internal joints, seams, and separated parts in real time before exporting. Slice off parts iteratively while keeping remaining colors intact.
+            </p>
+          </div>
+
+          <div class="feature-item">
+            <h3 data-i18n="f6_title">Auto Mesh Repair &amp; 1-Click ZIP Export</h3>
+            <p data-i18n="f6_desc">
+              Welds vertices, heals T-junctions, fixes normals, and exports clean binary STL parts individually or bundled in a single ZIP archive — ready for any slicer.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get MeshRipper X -->
+    <section class="block">
+      <div class="container">
+        <p class="section-label" data-i18n="get_label">Get MeshRipper X</p>
+
+        <div class="buy-card">
+          <div>
+            <h2 data-i18n="get_title">Free &amp; 100% offline</h2>
+            <ul class="buy-list">
+              <li data-i18n-html="inc_1"><strong>Chrome Extension (v1.1.0)</strong> — install from the Chrome Web Store for 1-click offline access anytime.</li>
+              <li data-i18n-html="inc_2"><strong>Direct Web Version</strong> — open right here in your browser without installing anything.</li>
+              <li data-i18n-html="inc_3"><strong>Private by design</strong> — all 3D processing runs locally in your browser; models never leave your PC.</li>
+              <li data-i18n-html="inc_4"><strong>EN / RU interface</strong> — clean, lightweight, works on any OS.</li>
+            </ul>
+          </div>
+
+          <div class="buy-action">
+            <div class="buy-price">
+              <span class="buy-price-num" data-i18n="get_free">Free</span>
+              <span class="buy-price-term" data-i18n="get_term">Chrome / Web</span>
+            </div>
+            <a href="https://chromewebstore.google.com/detail/ljmimfddllmgipfcbebbbepmhlapnnpm?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="get_chrome">Add to Chrome</a>
+            <a href="./app/" class="btn btn-secondary" data-i18n="get_web">Open Web App</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="block">
+      <div class="container">
+        <p class="section-label">FAQ</p>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span data-i18n="faq1_q">Why split a model by color instead of using an AMS / MMU?</span>
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-body">
+              <p data-i18n="faq1_a">
+                Multi-color printing with filament swaps can waste huge amounts of plastic on purge towers and add hours to print time. Splitting a model into separate color parts lets you print each color cleanly — even on a single-extruder printer — and snap or glue them together with built-in alignment pins.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq2_q">Are my 3D models uploaded to a server?</span>
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-body">
+              <p data-i18n="faq2_a">
+                No. Both the Chrome Extension and the web version run 100% locally in your browser with zero cloud uploads or tracking.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq3_q">Can I use models already painted in Bambu Studio or OrcaSlicer?</span>
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-body">
+              <p data-i18n="faq3_a">
+                Yes. Export your painted project as a .3mf file and open it in MeshRipper X — your existing color painting is imported automatically so you can split it right away.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Zlomorda · MeshRipper X</span>
+      <div class="footer-links">
+        <a href="../" data-i18n="footer_all">All Projects</a>
+        <a href="../stlker/">STLker Desktop</a>
+        <a href="https://chromewebstore.google.com/detail/ljmimfddllmgipfcbebbbepmhlapnnpm?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+        <a href="https://www.youtube.com/@layerandlayer" target="_blank" rel="noopener noreferrer">YouTube (@layerandlayer)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/projects.js"></script>
+  <script>
+    window.I18N.register({
+      en: {
+        page_title: 'MeshRipper X — 3D Model Color Splitter (Chrome Extension & Web)',
+        nav_projects: 'Projects',
+        nav_features: 'Features',
+        nav_install: 'Chrome Extension',
+        meta_free: 'Free Chrome Extension & Web Tool',
+        meta_offline: '100% Offline',
+        hero_title: 'Split 3D models by color with zero purge waste.',
+        hero_lead: 'Paint STL files or import pre-painted 3MF projects from Bambu Studio, OrcaSlicer, and PrusaSlicer — then split them into separate printable parts with interlocking seams, alignment pins, and automatic mesh repair.',
+        hero_chrome: 'Install Chrome Extension (Free)',
+        hero_web: 'Open in Browser →',
+        hero_note: '100% local · No Blender or Meshmixer required',
+        feat_label: 'Features',
+        f1_title: 'STL & Painted 3MF Import',
+        f1_desc: 'Open binary/ASCII STL models or import painted 3MF projects directly — keeping existing color zones painted in Bambu Studio, OrcaSlicer, or PrusaSlicer.',
+        f2_title: 'Fast 3D Painting & Cut Paths',
+        f2_desc: 'Paint models right in the browser with up to 12 colors: Smart Fill by normal angle, Island Fill, 3D Brush & Eraser, plus custom surface cut paths.',
+        f3_title: 'Seam Styles & Clearance Gaps',
+        f3_desc: 'Choose flat or interlocking seams with boundary smoothing to reduce stair-stepping, and set exact part-to-part tolerance gaps (0.01 mm – 0.60 mm) for a clean fit.',
+        f4_title: 'Automatic Alignment Pins & Sockets',
+        f4_desc: 'Generate cylindrical, square, or triangular connectors automatically — embedded directly on the part or exported as separate dowels with custom tolerances.',
+        f5_title: 'X-Ray & Explode Preview',
+        f5_desc: 'Inspect internal joints, seams, and separated parts in real time before exporting. Slice off parts iteratively while keeping remaining colors intact.',
+        f6_title: 'Auto Mesh Repair & 1-Click ZIP Export',
+        f6_desc: 'Welds vertices, heals T-junctions, fixes normals, and exports clean binary STL parts individually or bundled in a single ZIP archive — ready for any slicer.',
+        get_label: 'Get MeshRipper X',
+        get_title: 'Free & 100% offline',
+        inc_1: '<strong>Chrome Extension (v1.1.0)</strong> — install from the Chrome Web Store for 1-click offline access anytime.',
+        inc_2: '<strong>Direct Web Version</strong> — open right here in your browser without installing anything.',
+        inc_3: '<strong>Private by design</strong> — all 3D processing runs locally in your browser; models never leave your PC.',
+        inc_4: '<strong>EN / RU interface</strong> — clean, lightweight, works on any OS.',
+        get_free: 'Free',
+        get_term: 'Chrome / Web',
+        get_chrome: 'Add to Chrome',
+        get_web: 'Open Web App',
+        faq1_q: 'Why split a model by color instead of using an AMS / MMU?',
+        faq1_a: 'Multi-color printing with filament swaps can waste huge amounts of plastic on purge towers and add hours to print time. Splitting a model into separate color parts lets you print each color cleanly — even on a single-extruder printer — and snap or glue them together with built-in alignment pins.',
+        faq2_q: 'Are my 3D models uploaded to a server?',
+        faq2_a: 'No. Both the Chrome Extension and the web version run 100% locally in your browser with zero cloud uploads or tracking.',
+        faq3_q: 'Can I use models already painted in Bambu Studio or OrcaSlicer?',
+        faq3_a: 'Yes. Export your painted project as a .3mf file and open it in MeshRipper X — your existing color painting is imported automatically so you can split it right away.',
+        footer_all: 'All Projects',
+      },
+      ru: {
+        page_title: 'MeshRipper X — Разделение 3D-моделей по цветам (Chrome Extension и Web)',
+        nav_projects: 'Проекты',
+        nav_features: 'Возможности',
+        nav_install: 'Расширение Chrome',
+        meta_free: 'Бесплатное расширение Chrome и веб-инструмент',
+        meta_offline: '100% Офлайн',
+        hero_title: 'Разделяйте 3D-модели по цветам без отходов на смену филамента.',
+        hero_lead: 'Раскрашивайте STL или импортируйте уже раскрашенные 3MF-проекты из Bambu Studio, OrcaSlicer и PrusaSlicer — и разрезайте их на отдельные печатные детали со швами, штифтами и авто-ремонтом сетки.',
+        hero_chrome: 'Установить в Chrome (Бесплатно)',
+        hero_web: 'Открыть в браузере →',
+        hero_note: '100% локально · Без Blender и Meshmixer',
+        feat_label: 'Возможности',
+        f1_title: 'Импорт STL и раскрашенных 3MF',
+        f1_desc: 'Открывайте бинарные/ASCII STL или готовые 3MF-проекты с сохранением раскраски из Bambu Studio, OrcaSlicer и PrusaSlicer.',
+        f2_title: 'Быстрая 3D-раскраска и линии реза',
+        f2_desc: 'Палитра до 12 цветов прямо в браузере: Smart Fill по углам нормалей, заливка островов, 3D-кисть, ластик и произвольные пути реза по поверхности.',
+        f3_title: 'Типы швов и зазоры на посадку',
+        f3_desc: 'Плоские и замковые (interlock) швы со сглаживанием границ и точной настройкой зазора между деталями (от 0.01 до 0.60 мм) для идеальной сборки.',
+        f4_title: 'Автоматические штифты и пазы',
+        f4_desc: 'Генерация цилиндрических, квадратных или треугольных соединителей — встроенных в деталь или в виде отдельных штифтов с настраиваемым допуском.',
+        f5_title: 'X-Ray и разнесённый вид',
+        f5_desc: 'Осматривайте внутренние стыки, швы и детали в реальном времени до экспорта. Отрезайте части шаг за шагом с сохранением оставшихся цветов.',
+        f6_title: 'Авто-ремонт сетки и экспорт в ZIP',
+        f6_desc: 'Сшивка вершин, исправление T-стыков и нормалей перед экспортом. Скачивайте готовые STL по отдельности или одним ZIP-архивом.',
+        get_label: 'Как получить',
+        get_title: 'Бесплатно и 100% офлайн',
+        inc_1: '<strong>Расширение Chrome (v1.1.0)</strong> — установка из Chrome Web Store для запуска в 1 клик без интернета.',
+        inc_2: '<strong>Веб-версия</strong> — работает прямо здесь в браузере без установки.',
+        inc_3: '<strong>Полная приватность</strong> — вся обработка 3D идёт локально в браузере, файлы никуда не отправляются.',
+        inc_4: '<strong>Интерфейс EN / RU</strong> — лёгкий и работает на любой ОС.',
+        get_free: 'Бесплатно',
+        get_term: 'Chrome / Web',
+        get_chrome: 'Установить в Chrome',
+        get_web: 'Открыть веб-версию',
+        faq1_q: 'Зачем делить модель по цветам вместо печати на AMS / MMU?',
+        faq1_a: 'Многоцветная печать со сменой пластика тратит много филамента на очистку и сильно увеличивает время печати. Разделение по цветам позволяет печатать детали отдельно (даже на обычном принтере с одним экструдером) и аккуратно собирать их на встроенных штифтах.',
+        faq2_q: 'Загружаются ли мои 3D-модели на сервер?',
+        faq2_a: 'Нет. И расширение Chrome, и веб-версия работают на 100% локально в вашем браузере — без облаков и отслеживания.',
+        faq3_q: 'Можно ли загрузить модель, уже раскрашенную в Bambu Studio или OrcaSlicer?',
+        faq3_a: 'Да. Сохраните проект в .3mf и откройте в MeshRipper X — вся раскраска подтянется автоматически и будет готова к разделению.',
+        footer_all: 'Все проекты',
+      },
+    });
+    window.I18N.init();
+  </script>
+</body>
+</html>
