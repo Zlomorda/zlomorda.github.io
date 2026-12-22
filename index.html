@@ -36,6 +36,7 @@
           </button>
           <div id="projects-dropdown-menu" class="dropdown-menu" role="menu"></div>
         </div>
+        <a href="./privacy/" class="nav-link hide-mobile" data-i18n="footer_privacy">Privacy</a>
         <a href="https://www.youtube.com/@layerandlayer" target="_blank" rel="noopener noreferrer" class="nav-link hide-mobile">YouTube</a>
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
@@ -46,10 +47,22 @@
   </header>
 
   <main>
-    <section class="hub-intro">
+    <section id="about" class="hub-intro">
       <div class="container">
-        <h1 data-i18n="hero_title">Software &amp; tools for 3D printing.</h1>
-        <p data-i18n="hero_sub">Fast, offline Windows applications built without subscriptions or bloat.</p>
+        <div class="hub-intro-grid">
+          <img src="./assets/img/avatar.jpg" alt="Zlomorda" class="hub-avatar" />
+          <div>
+            <h1 data-i18n="hero_title">Software &amp; tools for 3D printing.</h1>
+            <p data-i18n="about_text">
+              3D printing enthusiast and creator of the Layer &amp; Layer YouTube channel. In my spare time (what little of it there is), I build simple, practical software for 3D printing so everyday work with models feels fast and effortless.
+            </p>
+            <div class="about-links">
+              <a href="https://www.youtube.com/@layerandlayer" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">YouTube (@layerandlayer)</a>
+              <a href="https://t.me/Zlomorda" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Telegram (@Zlomorda)</a>
+              <a href="https://boosty.to/layerandlayer/donate" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btn_boosty">Support on Boosty</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -57,22 +70,6 @@
       <div class="container">
         <p class="section-label" data-i18n="projects_label">Projects</p>
         <div id="projects-list" class="projects-list"></div>
-      </div>
-    </section>
-
-    <section id="about" class="hub-about">
-      <div class="container">
-        <p class="section-label" data-i18n="about_label">About</p>
-        <div class="about-box">
-          <p class="about-text" data-i18n="about_text">
-            3D printing enthusiast and creator of the Layer &amp; Layer YouTube channel. In my spare time (what little of it there is), I build simple, practical software for 3D printing so everyday work with models feels fast and effortless.
-          </p>
-          <div class="about-links">
-            <a href="https://www.youtube.com/@layerandlayer" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">YouTube (@layerandlayer)</a>
-            <a href="https://t.me/Zlomorda" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Telegram (@Zlomorda)</a>
-            <a href="https://boosty.to/layerandlayer/donate" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btn_boosty">Support on Boosty</a>
-          </div>
-        </div>
       </div>
     </section>
   </main>
