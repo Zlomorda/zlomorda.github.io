@@ -69,6 +69,120 @@
   height: auto;
 }
 
+/* Video Demo & Screenshots Gallery */
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #0a0d12;
+  margin-bottom: 18px;
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.screens-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.screen-card {
+  appearance: none;
+  padding: 0;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.screen-card:hover {
+  border-color: var(--border-hover);
+}
+
+.screen-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border);
+}
+
+.screen-caption {
+  display: block;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+}
+
+/* Native Lightbox Dialog */
+.lightbox {
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #0a0d12;
+  max-width: min(1240px, 94vw);
+  max-height: 92vh;
+  overflow: hidden;
+}
+
+.lightbox::backdrop {
+  background: rgba(5, 8, 12, 0.84);
+  backdrop-filter: blur(4px);
+}
+
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.lightbox-close {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  border-color: var(--border-hover);
+}
+
+.lightbox img {
+  display: block;
+  width: 100%;
+  max-height: calc(92vh - 48px);
+  object-fit: contain;
+}
+
+@media (max-width: 760px) {
+  .screens-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Sections */
 .block {
   padding: 48px 0;

@@ -109,6 +109,40 @@
       </div>
     </section>
 
+    <!-- Video & Screenshots -->
+    <section id="screenshots" class="block">
+      <div class="container">
+        <p class="section-label" data-i18n="media_label">Video &amp; Screenshots</p>
+
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/6MTq4UWhHMA"
+            title="STLker Desktop — Video Overview"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="screens-grid">
+          <button type="button" class="screen-card" data-lightbox-src="./img/screen-01.png" data-lightbox-key="sc_1">
+            <img src="./img/screen-01.png" alt="STLker Desktop multi-format gallery" loading="lazy" />
+            <span class="screen-caption" data-i18n="sc_1">Multi-format gallery (STL, 3MF, STEP, 3DM, G-code, IPT)</span>
+          </button>
+
+          <button type="button" class="screen-card" data-lightbox-src="./img/screen-03.png" data-lightbox-key="sc_2">
+            <img src="./img/screen-03.png" alt="STLker Desktop dual-pane split view" loading="lazy" />
+            <span class="screen-caption" data-i18n="sc_2">Dual-Pane Split View (Ctrl+\)</span>
+          </button>
+
+          <button type="button" class="screen-card" data-lightbox-src="./img/screen-02.png" data-lightbox-key="sc_3">
+            <img src="./img/screen-02.png" alt="STLker Desktop global favorites" loading="lazy" />
+            <span class="screen-caption" data-i18n="sc_3">Global ★ Favorites &amp; format filters</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- Features -->
     <section id="features" class="block">
       <div class="container">
@@ -308,6 +342,14 @@
     </div>
   </footer>
 
+  <dialog id="lightbox" class="lightbox">
+    <div class="lightbox-bar">
+      <span id="lightbox-caption"></span>
+      <button type="button" id="lightbox-close" class="lightbox-close">ESC ✕</button>
+    </div>
+    <img id="lightbox-img" src="" alt="" />
+  </dialog>
+
   <script src="../assets/js/i18n.js"></script>
   <script src="../assets/js/projects.js"></script>
   <script>
@@ -334,6 +376,10 @@
         hero_buy: 'Buy on Gumroad — $17',
         hero_trial: 'Try Free Web Version',
         hero_note: 'One-time payment · Installer + Portable EXE',
+        media_label: 'Video & Screenshots',
+        sc_1: 'Multi-format gallery (STL, 3MF, STEP, 3DM, G-code, IPT)',
+        sc_2: 'Dual-Pane Split View (Ctrl+\\)',
+        sc_3: 'Global ★ Favorites & format filters',
         feat_label: 'Features',
         f1_title: 'Dual-Pane File Manager',
         f1_desc: 'Split view (<span class="kbd">Ctrl+\\</span>) to manage two folders side by side. Drag &amp; drop to move or copy, create folders (<span class="kbd">Ctrl+Shift+N</span>), rename (<span class="kbd">F2</span>), and delete to the Recycle Bin with full <span class="kbd">Ctrl+Z</span> / <span class="kbd">Ctrl+Y</span> undo &amp; restore.',
@@ -387,6 +433,10 @@
         hero_buy: 'Купить на Gumroad — $17',
         hero_trial: 'Попробовать веб-версию бесплатно',
         hero_note: 'Разовая оплата · Установщик + Portable EXE',
+        media_label: 'Видео и скриншоты',
+        sc_1: 'Галерея форматов (STL, 3MF, STEP, 3DM, G-code, IPT)',
+        sc_2: 'Двухпанельный режим (Ctrl+\\)',
+        sc_3: 'Глобальное ★ Избранное и фильтры форматов',
         feat_label: 'Возможности',
         f1_title: 'Двухпанельный менеджер файлов',
         f1_desc: 'Режим двух панелей (<span class="kbd">Ctrl+\\</span>) для работы с двумя папками рядом. Перенос и копирование drag &amp; drop, создание папок (<span class="kbd">Ctrl+Shift+N</span>), переименование (<span class="kbd">F2</span>) и удаление в Корзину с отменой <span class="kbd">Ctrl+Z</span> / <span class="kbd">Ctrl+Y</span>.',
@@ -430,6 +480,31 @@
       },
     });
     window.I18N.init();
+
+    // Screenshot lightbox
+    (function () {
+      const dialog = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      const caption = document.getElementById('lightbox-caption');
+      const closeBtn = document.getElementById('lightbox-close');
+      if (!dialog || !img) return;
+
+      document.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const src = btn.getAttribute('data-lightbox-src');
+          const key = btn.getAttribute('data-lightbox-key');
+          img.src = src;
+          img.alt = window.I18N.t(key);
+          caption.textContent = window.I18N.t(key);
+          dialog.showModal();
+        });
+      });
+
+      closeBtn.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+    })();
   </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b379332b94f84325a83b1bab42e145f4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
