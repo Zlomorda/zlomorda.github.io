@@ -13,10 +13,10 @@ window.PROJECTS = [
     id: 'stlker-desktop',
     slug: 'stlker',
     name: 'STLker Desktop',
-    version: 'v1.0.0',
+    version: 'v1.0.1',
     hasVersionJson: true,
     price: '$17',
-    specs: 'Windows 10/11 (64-bit) · 6.7 MB · 100% Offline',
+    specs: 'Windows 10/11 (64-bit) · 6.8 MB · 100% Offline',
     shortDesc: {
       en: 'Offline 3D model explorer for Windows',
       ru: 'Офлайн-проводник 3D-моделей для Windows',
