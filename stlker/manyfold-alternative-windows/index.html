@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" data-title-key="page_title" data-root="../.." data-project="stlker-desktop">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manyfold Alternative Without Docker (Windows) — Offline 3D Model Library Manager</title>
+  <meta name="description" content="Looking for a Manyfold alternative for Windows without Docker or a local web server? Organize STL, 3MF, STEP, and G-code folders natively in a 6.8 MB offline desktop app." />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://zlomorda.net/stlker/manyfold-alternative-windows/" />
+  <meta property="og:title" content="Manyfold Alternative Without Docker for Windows — STLker Desktop" />
+  <meta property="og:description" content="Compare self-hosted Docker servers like Manyfold vs a native 6.8 MB offline Windows 3D model organizer." />
+  <meta property="og:image" content="https://zlomorda.net/stlker/img/screen-03.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="canonical" href="https://zlomorda.net/stlker/manyfold-alternative-windows/" />
+  <link rel="icon" type="image/jpeg" href="../img/logo.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Manyfold Alternative Without Docker: Native Offline 3D Model Organizer for Windows",
+    "description": "Docker web server vs native Windows desktop app — how to organize large local STL, 3MF, STEP, and G-code libraries without self-hosting.",
+    "image": "https://zlomorda.net/stlker/img/screen-03.png",
+    "datePublished": "2026-12-24",
+    "dateModified": "2026-12-24",
+    "url": "https://zlomorda.net/stlker/manyfold-alternative-windows/",
+    "author": {
+      "@type": "Person",
+      "name": "Zlomorda",
+      "url": "https://zlomorda.net/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Zlomorda",
+      "url": "https://zlomorda.net/"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../../assets/css/theme.css" />
+  <link rel="stylesheet" href="../../assets/css/stlker.css" />
+  <style>
+    .article-wrap {
+      padding: 52px 0 24px;
+      max-width: 760px;
+    }
+    .article-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .article-wrap h1 {
+      margin: 0 0 18px;
+      font-size: clamp(1.75rem, 3.6vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .article-wrap h2 {
+      margin: 36px 0 12px;
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .article-wrap p,
+    .article-wrap li {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.72;
+    }
+    .article-wrap strong {
+      color: var(--text);
+    }
+    .article-wrap ul {
+      padding-left: 20px;
+      margin: 12px 0 16px;
+      display: grid;
+      gap: 9px;
+    }
+    .article-figure {
+      margin: 26px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .article-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .article-figure figcaption {
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+    .article-cta {
+      margin-top: 36px;
+      padding: 26px 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .article-cta h2 {
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+    .article-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a href="../" class="nav-link">← STLker Desktop</a>
+        <span class="brand-sep hide-mobile">/</span>
+        <span class="nav-link hide-mobile" style="color:var(--text);" data-i18n="nav_guide">Manyfold Alternative</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="nav-dropdown">
+          <button type="button" class="dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            <span data-i18n="nav_projects">Projects</span>
+            <svg class="dropdown-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="projects-dropdown-menu" class="dropdown-menu" role="menu"></div>
+        </div>
+        <a href="../" class="btn btn-primary btn-sm" data-i18n="nav_stlker">STLker Desktop</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="ru" aria-pressed="false">RU</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <article class="article-wrap">
+        <div class="article-meta" data-i18n="meta">Comparison · Local 3D Library · No Docker</div>
+
+        <h1 data-i18n="h1">Manyfold Alternative Without Docker: Native 3D Model Organizer for Windows</h1>
+
+        <p data-i18n="p1">
+          Manyfold is a fantastic open-source project if you run a home NAS, want a multi-user web library, and enjoy managing Docker containers. But for many Windows 3D printing enthusiasts, spinning up Docker Desktop, WSL2, volumes, and a browser server just to organize local STL and 3MF folders on a PC is total overkill.
+        </p>
+
+        <p data-i18n="p2">
+          If you just want to open your existing folders on Windows, see every model instantly, sort files between folders, and send them to your slicer in one click, a lightweight native desktop app is a much simpler fit.
+        </p>
+
+        <h2 data-i18n="h2_1">Docker Web Server (Manyfold) vs Native Desktop App (STLker)</h2>
+        <div class="compare-wrap" style="margin: 18px 0 24px;">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_aspect">Aspect</th>
+                <th>Manyfold (Self-Hosted)</th>
+                <th>STLker Desktop</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="r1">Setup</td>
+                <td data-i18n="r1_m">Docker / Compose / WSL2 / server config</td>
+                <td><span class="cmp-yes">✓</span> <span data-i18n="r1_s">Double-click 6.8 MB EXE (or Portable)</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="r2">Folder structure</td>
+                <td data-i18n="r2_m">Database-managed library / import workflow</td>
+                <td><span class="cmp-yes">✓</span> <span data-i18n="r2_s">Works directly on your existing folders</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="r3">File operations</td>
+                <td data-i18n="r3_m">Web UI management</td>
+                <td><span class="cmp-yes">✓</span> <span data-i18n="r3_s">Dual-Pane (Ctrl+\), Drag &amp; Drop, Recycle Bin + Ctrl+Z</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="r4">Launch slicer directly</td>
+                <td data-i18n="r4_m">Download from browser first</td>
+                <td><span class="cmp-yes">✓</span> <span data-i18n="r4_s">1-click single &amp; batch launch (Bambu, Orca, Prusa, Cura)</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="r5">3D &amp; G-code inspection</td>
+                <td data-i18n="r5_m">Basic web 3D preview</td>
+                <td><span class="cmp-yes">✓</span> <span data-i18n="r5_s">16+ formats (STEP, 3DM, CAD), 60 FPS G-code &amp; filament weight</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="r6">Best suited for</td>
+                <td data-i18n="r6_m">Home lab / NAS / multi-user sharing</td>
+                <td><span class="cmp-yes">✓</span> <span data-i18n="r6_s">Single Windows PC, zero-maintenance speed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="article-figure">
+          <img src="../img/screen-03.png" alt="STLker Desktop Dual-Pane Split View organizing local 3D model folders on Windows" loading="lazy" />
+          <figcaption data-i18n="fig_cap">STLker Desktop Dual-Pane Split View (Ctrl+\): organize local folders side by side with Favorites, format filters, and 1-click Bambu Studio launch.</figcaption>
+        </figure>
+
+        <h2 data-i18n="h2_2">When a Native Desktop Organizer Makes More Sense</h2>
+        <ul>
+          <li data-i18n-html="li1"><strong>You don't want background services eating RAM:</strong> STLker only runs when you open it and closes cleanly with zero background containers.</li>
+          <li data-i18n-html="li2"><strong>You want real file management:</strong> Move, copy, rename (<span class="kbd">F2</span>), create folders (<span class="kbd">Ctrl+Shift+N</span>), and delete safely to the Windows Recycle Bin with full <span class="kbd">Ctrl+Z</span> / <span class="kbd">Ctrl+Y</span> undo.</li>
+          <li data-i18n-html="li3"><strong>You want instant search without re-importing:</strong> Add global ★ Favorites, <span class="kbd">#tags</span>, and print notes, then search everything with <span class="kbd">Ctrl+K</span> while keeping your original folder hierarchy untouched.</li>
+        </ul>
+
+        <div class="article-cta">
+          <h2 data-i18n="cta_title">Organize your local 3D library without Docker</h2>
+          <p data-i18n="cta_desc">
+            Test how STLker renders your folders right now in the free browser trial (STLker Web), or grab the full native Windows app (STLker Desktop, $17 one-time lifetime license).
+          </p>
+          <div class="article-cta-actions">
+            <a href="../" class="btn btn-primary" data-i18n="cta_desktop">Explore STLker Desktop ($17) →</a>
+            <a href="../../stlker-web/" class="btn btn-secondary" data-i18n="cta_web">Try Free Browser Version (STLker Web)</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Zlomorda · STLker</span>
+      <div class="footer-links">
+        <a href="../">STLker Desktop</a>
+        <a href="../3mf-thumbnails-windows-11/" data-i18n="f_3mf">3MF Guide</a>
+        <a href="../windows-3d-viewer-alternative/" data-i18n="f_viewer">3D Viewer Alternative</a>
+        <a href="https://www.reddit.com/r/Zlomorda/" target="_blank" rel="noopener noreferrer">Reddit</a>
+        <a href="../../privacy/" data-i18n="footer_privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/projects.js"></script>
+  <script>
+    window.I18N.register({
+      en: {
+        page_title: 'Manyfold Alternative Without Docker (Windows) — Offline 3D Model Library Manager',
+        nav_guide: 'Manyfold Alternative',
+        nav_projects: 'Projects',
+        nav_stlker: 'STLker Desktop',
+        meta: 'Comparison · Local 3D Library · No Docker',
+        h1: 'Manyfold Alternative Without Docker: Native 3D Model Organizer for Windows',
+        p1: 'Manyfold is a fantastic open-source project if you run a home NAS, want a multi-user web library, and enjoy managing Docker containers. But for many Windows 3D printing enthusiasts, spinning up Docker Desktop, WSL2, volumes, and a browser server just to organize local STL and 3MF folders on a PC is total overkill.',
+        p2: 'If you just want to open your existing folders on Windows, see every model instantly, sort files between folders, and send them to your slicer in one click, a lightweight native desktop app is a much simpler fit.',
+        h2_1: 'Docker Web Server (Manyfold) vs Native Desktop App (STLker)',
+        th_aspect: 'Aspect',
+        r1: 'Setup',
+        r1_m: 'Docker / Compose / WSL2 / server config',
+        r1_s: 'Double-click 6.8 MB EXE (or Portable)',
+        r2: 'Folder structure',
+        r2_m: 'Database-managed library / import workflow',
+        r2_s: 'Works directly on your existing folders',
+        r3: 'File operations',
+        r3_m: 'Web UI management',
+        r3_s: 'Dual-Pane (Ctrl+\\), Drag & Drop, Recycle Bin + Ctrl+Z',
+        r4: 'Launch slicer directly',
+        r4_m: 'Download from browser first',
+        r4_s: '1-click single & batch launch (Bambu, Orca, Prusa, Cura)',
+        r5: '3D & G-code inspection',
+        r5_m: 'Basic web 3D preview',
+        r5_s: '16+ formats (STEP, 3DM, CAD), 60 FPS G-code & filament weight',
+        r6: 'Best suited for',
+        r6_m: 'Home lab / NAS / multi-user sharing',
+        r6_s: 'Single Windows PC, zero-maintenance speed',
+        fig_cap: 'STLker Desktop Dual-Pane Split View (Ctrl+\\): organize local folders side by side with Favorites, format filters, and 1-click Bambu Studio launch.',
+        h2_2: 'When a Native Desktop Organizer Makes More Sense',
+        li1: "<strong>You don't want background services eating RAM:</strong> STLker only runs when you open it and closes cleanly with zero background containers.",
+        li2: '<strong>You want real file management:</strong> Move, copy, rename (<span class="kbd">F2</span>), create folders (<span class="kbd">Ctrl+Shift+N</span>), and delete safely to the Windows Recycle Bin with full <span class="kbd">Ctrl+Z</span> / <span class="kbd">Ctrl+Y</span> undo.',
+        li3: '<strong>You want instant search without re-importing:</strong> Add global ★ Favorites, <span class="kbd">#tags</span>, and print notes, then search everything with <span class="kbd">Ctrl+K</span> while keeping your original folder hierarchy untouched.',
+        cta_title: 'Organize your local 3D library without Docker',
+        cta_desc: 'Test how STLker renders your folders right now in the free browser trial (STLker Web), or grab the full native Windows app (STLker Desktop, $17 one-time lifetime license).',
+        cta_desktop: 'Explore STLker Desktop ($17) →',
+        cta_web: 'Try Free Browser Version (STLker Web)',
+        f_3mf: '3MF Guide',
+        f_viewer: '3D Viewer Alternative',
+        footer_privacy: 'Privacy',
+      },
+      ru: {
+        page_title: 'Альтернатива Manyfold без Docker для Windows — офлайн-органайзер 3D-моделей',
+        nav_guide: 'Альтернатива Manyfold',
+        nav_projects: 'Проекты',
+        nav_stlker: 'STLker Desktop',
+        meta: 'Сравнение · Локальная 3D-библиотека · Без Docker',
+        h1: 'Альтернатива Manyfold без Docker: нативный органайзер 3D-моделей для Windows',
+        p1: 'Manyfold — отличный open-source проект, если у вас есть домашний NAS, нужен общий доступ по сети и вы любите настраивать Docker-контейнеры. Но для большинства пользователей Windows поднимать Docker Desktop, WSL2 и локальный веб-сервер только ради сортировки папок с STL и 3MF — явный перебор.',
+        p2: 'Если нужно просто открыть свои обычные папки на Windows, мгновенно увидеть все модели, разложить их по категориям и отправить в слайсер в один клик — лёгкое нативное приложение подходит гораздо лучше.',
+        h2_1: 'Веб-сервер в Docker (Manyfold) против нативного приложения (STLker)',
+        th_aspect: 'Критерий',
+        r1: 'Установка',
+        r1_m: 'Docker / Compose / WSL2 / настройка сервера',
+        r1_s: 'Двойной клик по EXE на 6.8 МБ (или Portable)',
+        r2: 'Структура папок',
+        r2_m: 'Библиотека под управлением базы данных',
+        r2_s: 'Работает прямо с вашими папками на диске',
+        r3: 'Работа с файлами',
+        r3_m: 'Через веб-интерфейс',
+        r3_s: 'Две панели (Ctrl+\\), Drag & Drop, Корзина + Ctrl+Z',
+        r4: 'Запуск слайсера',
+        r4_m: 'Сначала скачать из браузера',
+        r4_s: 'В 1 клик (по одной и пачкой: Bambu, Orca, Prusa, Cura)',
+        r5: 'Просмотр 3D и G-code',
+        r5_m: 'Базовый веб-просмотр',
+        r5_s: '16+ форматов (STEP, 3DM, CAD), G-code 60 FPS и вес пластика',
+        r6: 'Для кого лучше',
+        r6_m: 'Домашний сервер / NAS / команда',
+        r6_s: 'Личный ПК на Windows без лишней настройки',
+        fig_cap: 'Двухпанельный режим STLker Desktop (Ctrl+\\): сортируйте локальные папки рядом с Избранным, фильтрами форматов и запуском Bambu Studio в 1 клик.',
+        h2_2: 'Когда нативный десктопный органайзер удобнее',
+        li1: '<strong>Без фоновых сервисов, съедающих RAM:</strong> STLker работает только тогда, когда открыт, и не держит контейнеры в фоне.',
+        li2: '<strong>Полноценная работа с файлами:</strong> перенос, копирование, переименование (<span class="kbd">F2</span>), создание папок (<span class="kbd">Ctrl+Shift+N</span>) и удаление в Корзину Windows с полной отменой <span class="kbd">Ctrl+Z</span> / <span class="kbd">Ctrl+Y</span>.',
+        li3: '<strong>Мгновенный поиск без импорта:</strong> добавляйте глобальное ★ Избранное, <span class="kbd">#теги</span> и заметки к печати и ищите по <span class="kbd">Ctrl+K</span>, не ломая привычную структуру папок.',
+        cta_title: 'Наведите порядок в 3D-библиотеке без Docker',
+        cta_desc: 'Проверьте, как STLker открывает ваши папки, прямо сейчас в бесплатной веб-версии (STLker Web) или выберите полноценный STLker Desktop для Windows ($17 разово, вечная лицензия).',
+        cta_desktop: 'Подробнее о STLker Desktop ($17) →',
+        cta_web: 'Попробовать бесплатно в браузере (STLker Web)',
+        f_3mf: 'Гайд по .3MF',
+        f_viewer: 'Замена 3D Viewer',
+        footer_privacy: 'Приватность',
+      },
+    });
+    window.I18N.init();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b379332b94f84325a83b1bab42e145f4"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

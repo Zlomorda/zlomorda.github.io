@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" data-title-key="page_title" data-root="../.." data-project="stlker-desktop">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windows 3D Viewer Alternative (Windows 11) — Fast Offline STL, 3MF &amp; STEP Viewer</title>
+  <meta name="description" content="Looking for a Microsoft 3D Viewer replacement on Windows 11? Browse entire folders of STL, 3MF, STEP, and G-code files offline without opening a heavy slicer or Blender." />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://zlomorda.net/stlker/windows-3d-viewer-alternative/" />
+  <meta property="og:title" content="Windows 3D Viewer Alternative (Windows 11) — Fast Offline 3D Model Explorer" />
+  <meta property="og:description" content="Microsoft removed 3D Viewer from Windows 11. Here's how to preview STL, 3MF, STEP, and G-code files offline without launching a slicer." />
+  <meta property="og:image" content="https://zlomorda.net/stlker/img/screen-01.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="canonical" href="https://zlomorda.net/stlker/windows-3d-viewer-alternative/" />
+  <link rel="icon" type="image/jpeg" href="../img/logo.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Windows 3D Viewer Alternative for Windows 11: Fast Offline STL, 3MF & STEP Explorer",
+    "description": "What to use after Microsoft removed Windows 3D Viewer when you want instant offline previews of STL, 3MF, STEP, and G-code folders.",
+    "image": "https://zlomorda.net/stlker/img/screen-01.png",
+    "datePublished": "2026-12-24",
+    "dateModified": "2026-12-24",
+    "url": "https://zlomorda.net/stlker/windows-3d-viewer-alternative/",
+    "author": {
+      "@type": "Person",
+      "name": "Zlomorda",
+      "url": "https://zlomorda.net/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Zlomorda",
+      "url": "https://zlomorda.net/"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../../assets/css/theme.css" />
+  <link rel="stylesheet" href="../../assets/css/stlker.css" />
+  <style>
+    .article-wrap {
+      padding: 52px 0 24px;
+      max-width: 760px;
+    }
+    .article-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .article-wrap h1 {
+      margin: 0 0 18px;
+      font-size: clamp(1.75rem, 3.6vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .article-wrap h2 {
+      margin: 36px 0 12px;
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .article-wrap p,
+    .article-wrap li {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.72;
+    }
+    .article-wrap strong {
+      color: var(--text);
+    }
+    .article-wrap ul {
+      padding-left: 20px;
+      margin: 12px 0 16px;
+      display: grid;
+      gap: 9px;
+    }
+    .article-figure {
+      margin: 26px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .article-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .article-figure figcaption {
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+    .article-cta {
+      margin-top: 36px;
+      padding: 26px 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .article-cta h2 {
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+    .article-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a href="../" class="nav-link">← STLker Desktop</a>
+        <span class="brand-sep hide-mobile">/</span>
+        <span class="nav-link hide-mobile" style="color:var(--text);" data-i18n="nav_guide">3D Viewer Alternative</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="nav-dropdown">
+          <button type="button" class="dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            <span data-i18n="nav_projects">Projects</span>
+            <svg class="dropdown-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="projects-dropdown-menu" class="dropdown-menu" role="menu"></div>
+        </div>
+        <a href="../" class="btn btn-primary btn-sm" data-i18n="nav_stlker">STLker Desktop</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="ru" aria-pressed="false">RU</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <article class="article-wrap">
+        <div class="article-meta" data-i18n="meta">Comparison · Windows 11 · Offline 3D Viewer</div>
+
+        <h1 data-i18n="h1">Windows 3D Viewer Alternative for Windows 11: View STL, 3MF &amp; STEP Files Offline</h1>
+
+        <p data-i18n="p1">
+          After Microsoft deprecated and removed the built-in 3D Viewer from the Microsoft Store, Windows 11 users were left without a fast way to double-click an STL or 3MF file and inspect it. Opening Bambu Studio, OrcaSlicer, PrusaSlicer, or Blender every single time you just want to check a file is slow and frustrating.
+        </p>
+
+        <p data-i18n="p2">
+          If you want a lightweight, 100% offline Windows 3D Viewer replacement that handles not just one file at a time, but entire folders of 3D printing and CAD models, here is how your main options compare.
+        </p>
+
+        <h2 data-i18n="h2_1">Why Old Workarounds Fall Short</h2>
+        <ul>
+          <li data-i18n-html="li1"><strong>Opening a slicer just to peek:</strong> Slicers take seconds to load, open a full build plate, and don't let you quickly flip through 20 STL/3MF files in a folder.</li>
+          <li data-i18n-html="li2"><strong>Online web viewers:</strong> Uploading gigabytes of private CAD files or paid STL packs to a third-party website is slow and raises privacy concerns.</li>
+          <li data-i18n-html="li3"><strong>Single-file viewers:</strong> Even when Windows 3D Viewer worked, it only opened one file at a time — no folder gallery, no <span class="kbd">.step</span>, no <span class="kbd">.gcode</span> layer preview, and no dimensions or filament weight estimate.</li>
+        </ul>
+
+        <h2 data-i18n="h2_2">Microsoft 3D Viewer vs STLker Desktop</h2>
+        <div class="compare-wrap" style="margin: 18px 0 24px;">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_feat">Capability</th>
+                <th>Windows 3D Viewer</th>
+                <th>STLker Desktop</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="c1">Status on Windows 11</td>
+                <td data-i18n="c1_old">Deprecated / Removed</td>
+                <td><span class="cmp-yes">✓</span> <span data-i18n="c1_new">Active native Windows 10/11 app (6.8 MB)</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="c2">Browse whole folders with thumbnails</td>
+                <td><span class="cmp-no">—</span> <span data-i18n="c2_old">Single file only</span></td>
+                <td><span class="cmp-yes">✓</span> <span data-i18n="c2_new">Instant gallery + Dual-Pane manager</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="c3">STL, 3MF, OBJ, GLB, FBX</td>
+                <td><span class="cmp-yes">✓</span></td>
+                <td><span class="cmp-yes">✓</span> <span data-i18n="c3_new">Full interactive 3D viewer</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="c4">STEP (.stp), Rhino (.3dm), CAD (.f3d, .sldprt, .ipt)</td>
+                <td><span class="cmp-no">—</span></td>
+                <td><span class="cmp-yes">✓</span> <span data-i18n="c4_new">Built-in OpenCASCADE &amp; CAD previews</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="c5">G-code &amp; .gcode.3mf layer inspector</td>
+                <td><span class="cmp-no">—</span></td>
+                <td><span class="cmp-yes">✓</span> <span data-i18n="c5_new">60 FPS layer slider + print stats</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="c6">Exact dimensions, volume &amp; filament weight</td>
+                <td><span class="cmp-no">—</span></td>
+                <td><span class="cmp-yes">✓</span> <span data-i18n="c6_new">PLA, PETG, ABS, ASA, TPU estimator</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="c7">Open With → STLker &amp; 1-click slicer launch</td>
+                <td><span class="cmp-no">—</span></td>
+                <td><span class="cmp-yes">✓</span> <span data-i18n="c7_new">Bambu, Orca, Prusa, Cura, Lychee, Chitubox</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="article-figure">
+          <img src="../img/screen-01.png" alt="STLker Desktop browsing STL, 3MF, STEP, G-code, and 3DM files offline on Windows 11" loading="lazy" />
+          <figcaption data-i18n="fig_cap">Browse an entire folder of mixed 3D formats at once, or double-click any file via "Open With → STLker".</figcaption>
+        </figure>
+
+        <h2 data-i18n="h2_3">Built for Speed, 100% Offline</h2>
+        <p data-i18n="p3">
+          STLker Desktop weighs just 6.8 MB, launches instantly, and works completely offline without accounts, cloud uploads, or subscriptions. You can associate 3D file extensions during installation (so double-clicking an STL or 3MF opens directly in STLker) or run the standalone Portable EXE with zero installation.
+        </p>
+
+        <div class="article-cta">
+          <h2 data-i18n="cta_title">Replace Windows 3D Viewer today</h2>
+          <p data-i18n="cta_desc">
+            Try the free browser edition (STLker Web) right now on your local files, or get STLker Desktop for Windows 10/11 ($17 one-time lifetime license, installer + portable EXE included).
+          </p>
+          <div class="article-cta-actions">
+            <a href="../" class="btn btn-primary" data-i18n="cta_desktop">Explore STLker Desktop ($17) →</a>
+            <a href="../../stlker-web/" class="btn btn-secondary" data-i18n="cta_web">Try Free Browser Version (STLker Web)</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Zlomorda · STLker</span>
+      <div class="footer-links">
+        <a href="../">STLker Desktop</a>
+        <a href="../3mf-thumbnails-windows-11/" data-i18n="f_3mf">3MF Guide</a>
+        <a href="../manyfold-alternative-windows/" data-i18n="f_manyfold">Manyfold Alternative</a>
+        <a href="https://www.reddit.com/r/Zlomorda/" target="_blank" rel="noopener noreferrer">Reddit</a>
+        <a href="../../privacy/" data-i18n="footer_privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/projects.js"></script>
+  <script>
+    window.I18N.register({
+      en: {
+        page_title: 'Windows 3D Viewer Alternative (Windows 11) — Fast Offline STL, 3MF & STEP Viewer',
+        nav_guide: '3D Viewer Alternative',
+        nav_projects: 'Projects',
+        nav_stlker: 'STLker Desktop',
+        meta: 'Comparison · Windows 11 · Offline 3D Viewer',
+        h1: 'Windows 3D Viewer Alternative for Windows 11: View STL, 3MF & STEP Files Offline',
+        p1: 'After Microsoft deprecated and removed the built-in 3D Viewer from the Microsoft Store, Windows 11 users were left without a fast way to double-click an STL or 3MF file and inspect it. Opening Bambu Studio, OrcaSlicer, PrusaSlicer, or Blender every single time you just want to check a file is slow and frustrating.',
+        p2: 'If you want a lightweight, 100% offline Windows 3D Viewer replacement that handles not just one file at a time, but entire folders of 3D printing and CAD models, here is how your main options compare.',
+        h2_1: 'Why Old Workarounds Fall Short',
+        li1: "<strong>Opening a slicer just to peek:</strong> Slicers take seconds to load, open a full build plate, and don't let you quickly flip through 20 STL/3MF files in a folder.",
+        li2: '<strong>Online web viewers:</strong> Uploading gigabytes of private CAD files or paid STL packs to a third-party website is slow and raises privacy concerns.',
+        li3: '<strong>Single-file viewers:</strong> Even when Windows 3D Viewer worked, it only opened one file at a time — no folder gallery, no <span class="kbd">.step</span>, no <span class="kbd">.gcode</span> layer preview, and no dimensions or filament weight estimate.',
+        h2_2: 'Microsoft 3D Viewer vs STLker Desktop',
+        th_feat: 'Capability',
+        c1: 'Status on Windows 11',
+        c1_old: 'Deprecated / Removed',
+        c1_new: 'Active native Windows 10/11 app (6.8 MB)',
+        c2: 'Browse whole folders with thumbnails',
+        c2_old: 'Single file only',
+        c2_new: 'Instant gallery + Dual-Pane manager',
+        c3: 'STL, 3MF, OBJ, GLB, FBX',
+        c3_new: 'Full interactive 3D viewer',
+        c4: 'STEP (.stp), Rhino (.3dm), CAD (.f3d, .sldprt, .ipt)',
+        c4_new: 'Built-in OpenCASCADE & CAD previews',
+        c5: 'G-code & .gcode.3mf layer inspector',
+        c5_new: '60 FPS layer slider + print stats',
+        c6: 'Exact dimensions, volume & filament weight',
+        c6_new: 'PLA, PETG, ABS, ASA, TPU estimator',
+        c7: 'Open With → STLker & 1-click slicer launch',
+        c7_new: 'Bambu, Orca, Prusa, Cura, Lychee, Chitubox',
+        fig_cap: 'Browse an entire folder of mixed 3D formats at once, or double-click any file via "Open With → STLker".',
+        h2_3: 'Built for Speed, 100% Offline',
+        p3: 'STLker Desktop weighs just 6.8 MB, launches instantly, and works completely offline without accounts, cloud uploads, or subscriptions. You can associate 3D file extensions during installation (so double-clicking an STL or 3MF opens directly in STLker) or run the standalone Portable EXE with zero installation.',
+        cta_title: 'Replace Windows 3D Viewer today',
+        cta_desc: 'Try the free browser edition (STLker Web) right now on your local files, or get STLker Desktop for Windows 10/11 ($17 one-time lifetime license, installer + portable EXE included).',
+        cta_desktop: 'Explore STLker Desktop ($17) →',
+        cta_web: 'Try Free Browser Version (STLker Web)',
+        f_3mf: '3MF Guide',
+        f_manyfold: 'Manyfold Alternative',
+        footer_privacy: 'Privacy',
+      },
+      ru: {
+        page_title: 'Замена Windows 3D Viewer для Windows 11 — быстрый офлайн-просмотрщик STL, 3MF и STEP',
+        nav_guide: 'Замена 3D Viewer',
+        nav_projects: 'Проекты',
+        nav_stlker: 'STLker Desktop',
+        meta: 'Сравнение · Windows 11 · Офлайн 3D-просмотрщик',
+        h1: 'Замена Windows 3D Viewer в Windows 11: быстрый офлайн-просмотр STL, 3MF и STEP',
+        p1: 'После того как Microsoft убрала встроенный 3D Viewer из Microsoft Store, в Windows 11 пропал быстрый способ открыть STL или 3MF двойным кликом. Запускать каждый раз тяжёлый Bambu Studio, OrcaSlicer или Blender ради одного взгляда на файл долго и неудобно.',
+        p2: 'Если нужна лёгкая 100% офлайн-замена Windows 3D Viewer, которая умеет показывать не один файл, а сразу целые папки с 3D и CAD моделями — вот короткое сравнение.',
+        h2_1: 'Почему привычные обходные пути неудобны',
+        li1: '<strong>Открывать слайсер ради просмотра:</strong> слайсер долго стартует и не даёт быстро полистать 20 файлов STL/3MF в папке.',
+        li2: '<strong>Онлайн-просмотрщики:</strong> загружать личные CAD-файлы или платные паки моделей на чужие сайты долго и небезопасно.',
+        li3: '<strong>Просмотрщики «одного файла»:</strong> даже старый Windows 3D Viewer открывал только один файл за раз — без галереи папки, без <span class="kbd">.step</span>, без слоёв <span class="kbd">.gcode</span> и расчёта веса пластика.',
+        h2_2: 'Microsoft 3D Viewer против STLker Desktop',
+        th_feat: 'Возможность',
+        c1: 'Статус в Windows 11',
+        c1_old: 'Устарел / удалён',
+        c1_new: 'Нативное приложение Windows 10/11 (6.8 МБ)',
+        c2: 'Просмотр целых папок с превью',
+        c2_old: 'Только по одному файлу',
+        c2_new: 'Мгновенная галерея + две панели',
+        c3: 'STL, 3MF, OBJ, GLB, FBX',
+        c3_new: 'Интерактивный 3D-просмотрщик',
+        c4: 'STEP (.stp), Rhino (.3dm), CAD (.f3d, .sldprt, .ipt)',
+        c4_new: 'Встроенный OpenCASCADE и превью CAD',
+        c5: 'Инспектор слоёв G-code и .gcode.3mf',
+        c5_new: 'Слайдер 60 FPS + параметры печати',
+        c6: 'Точные размеры, объём и вес филамента',
+        c6_new: 'Калькулятор PLA, PETG, ABS, ASA, TPU',
+        c7: '«Открыть с помощью» и запуск слайсера в 1 клик',
+        c7_new: 'Bambu, Orca, Prusa, Cura, Lychee, Chitubox',
+        fig_cap: 'Просматривайте всю папку с разными 3D-форматами сразу или открывайте файлы двойным кликом через «Открыть с помощью → STLker».',
+        h2_3: 'Скорость и 100% офлайн',
+        p3: 'STLker Desktop весит всего 6.8 МБ, запускается мгновенно и работает полностью офлайн без аккаунтов, облаков и подписок. При установке можно привязать 3D-форматы к STLker или использовать автономный Portable EXE вообще без установки.',
+        cta_title: 'Попробуйте вместо Windows 3D Viewer',
+        cta_desc: 'Протестируйте бесплатную веб-версию (STLker Web) прямо на своих локальных файлах или выберите нативный STLker Desktop для Windows 10/11 ($17 разово, установщик + Portable EXE в комплекте).',
+        cta_desktop: 'Подробнее о STLker Desktop ($17) →',
+        cta_web: 'Попробовать бесплатно в браузере (STLker Web)',
+        f_3mf: 'Гайд по .3MF',
+        f_manyfold: 'Альтернатива Manyfold',
+        footer_privacy: 'Приватность',
+      },
+    });
+    window.I18N.init();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b379332b94f84325a83b1bab42e145f4"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

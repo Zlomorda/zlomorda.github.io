@@ -387,6 +387,57 @@
   max-width: 420px;
 }
 
+/* Guides / Articles Grid on Product Page */
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.guide-card:hover {
+  border-color: var(--border-hover);
+  background: var(--surface-hover);
+}
+
+.guide-card h3 {
+  margin: 0 0 6px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.guide-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.guide-read {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .guides-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* FAQ — Clean Hairline List */
 .faq-list {
   border-top: 1px solid var(--border);
