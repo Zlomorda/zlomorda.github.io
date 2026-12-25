@@ -139,6 +139,39 @@
       </div>
     </section>
 
+    <!-- Guides & Workflows -->
+    <section id="guides" class="block">
+      <div class="container">
+        <p class="section-label" data-i18n="guides_label">Guides &amp; Workflows</p>
+
+        <div class="guides-grid">
+          <a href="./view-step-files-in-browser/" class="guide-card">
+            <div>
+              <h3 data-i18n="g1_title">Free Online STEP (.stp) Viewer — No Upload</h3>
+              <p data-i18n="g1_desc">Open .step and .stp CAD files locally in your browser via OpenCASCADE WASM without installing CAD software.</p>
+            </div>
+            <span class="guide-read" data-i18n="g_read">Read guide →</span>
+          </a>
+
+          <a href="./gcode-viewer-online-offline/" class="guide-card">
+            <div>
+              <h3 data-i18n="g2_title">Local G-code &amp; .gcode.3mf Viewer in Browser</h3>
+              <p data-i18n="g2_desc">Preview whole SD cards and inspect Bambu / OrcaSlicer .gcode.3mf layers locally with zero cloud uploads.</p>
+            </div>
+            <span class="guide-read" data-i18n="g_read">Read guide →</span>
+          </a>
+
+          <a href="./browse-stl-folder-in-browser/" class="guide-card">
+            <div>
+              <h3 data-i18n="g3_title">Browse Whole STL &amp; 3MF Folders in Browser</h3>
+              <p data-i18n="g3_desc">Open local 3D folders with cached thumbnails on Windows, macOS, Linux, or Chromebook without installing anything.</p>
+            </div>
+            <span class="guide-read" data-i18n="g_read">Read guide →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- Web vs Desktop Comparison -->
     <section id="compare" class="block">
       <div class="container">
@@ -254,6 +287,7 @@
       <span>Zlomorda · STLker Web</span>
       <div class="footer-links">
         <a href="../" data-i18n="footer_all">All Projects</a>
+        <a href="./view-step-files-in-browser/" data-i18n="footer_guide">STEP Viewer Guide</a>
         <a href="../stlker/">STLker Desktop</a>
         <a href="https://boosty.to/layerandlayer/donate" target="_blank" rel="noopener noreferrer" data-i18n="footer_boosty">Support on Boosty</a>
         <a href="https://www.reddit.com/r/Zlomorda/" target="_blank" rel="noopener noreferrer">Reddit</a>
@@ -315,7 +349,16 @@
         b1_a: 'Chrome, Microsoft Edge, Brave, Opera, Vivaldi, and Yandex Browser support the File System Access API — giving you direct writing to _stlker_previews, session restore after reload, and per-folder refresh.',
         b2_q: 'Firefox & Safari',
         b2_a: 'Folder browsing, 3D viewer, G-code, STEP, 3DM, and browser cache all work. Saving previews exports a _stlker_previews.zip archive, and folders must be re-selected after page reload.',
+        guides_label: 'Guides & Workflows',
+        g1_title: 'Free Online STEP (.stp) Viewer — No Upload',
+        g1_desc: 'Open .step and .stp CAD files locally in your browser via OpenCASCADE WASM without installing CAD software.',
+        g2_title: 'Local G-code & .gcode.3mf Viewer in Browser',
+        g2_desc: 'Preview whole SD cards and inspect Bambu / OrcaSlicer .gcode.3mf layers locally with zero cloud uploads.',
+        g3_title: 'Browse Whole STL & 3MF Folders in Browser',
+        g3_desc: 'Open local 3D folders with cached thumbnails on Windows, macOS, Linux, or Chromebook without installing anything.',
+        g_read: 'Read guide →',
         footer_all: 'All Projects',
+        footer_guide: 'STEP Viewer Guide',
         footer_boosty: 'Support on Boosty',
         footer_privacy: 'Privacy',
       },
@@ -366,7 +409,16 @@
         b1_a: 'Chrome, Edge, Яндекс, Opera, Brave и Vivaldi поддерживают File System Access API — доступна прямая запись в _stlker_previews, «Продолжить вылазку» после F5 и обновление отдельных папок.',
         b2_q: 'Firefox и Safari',
         b2_a: 'Просмотр папок, 3D, G-code, STEP, 3DM и кэш браузера работают. Сохранение превью идёт через архив _stlker_previews.zip, а после перезагрузки страницы папку нужно выбрать заново.',
+        guides_label: 'Гайды и сценарии',
+        g1_title: 'Просмотр STEP (.stp) в браузере без загрузок',
+        g1_desc: 'Открывайте CAD-файлы .step и .stp локально через OpenCASCADE WASM без установки Fusion 360 или FreeCAD.',
+        g2_title: 'Локальный просмотрщик G-code и .gcode.3mf',
+        g2_desc: 'Просматривайте целые SD-карты и слои .gcode.3mf из Bambu Studio и OrcaSlicer без облаков и слайсера.',
+        g3_title: 'Просмотр целых папок STL и 3MF в браузере',
+        g3_desc: 'Открывайте локальные папки с 3D-моделями и кэшем превью на Windows, macOS, Linux и Chromebook без установки.',
+        g_read: 'Читать гайд →',
         footer_all: 'Все проекты',
+        footer_guide: 'Гайд по STEP',
         footer_boosty: 'Поддержать на Boosty',
         footer_privacy: 'Приватность',
       },

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-title-key="page_title" data-root="../.." data-project="stlker-web">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Browse an Entire Folder of STL &amp; 3MF Files in Your Browser (Windows, Mac, Linux)</title>
+  <meta name="description" content="Stop uploading STL files one by one to online viewers. Browse whole local folders of STL, 3MF, STEP, 3DM, and OBJ models with instant cached thumbnails directly in your browser — 100% private." />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://zlomorda.net/stlker-web/browse-stl-folder-in-browser/" />
+  <meta property="og:title" content="How to Browse an Entire Folder of STL &amp; 3MF Files in Your Browser" />
+  <meta property="og:description" content="Open whole local folders of 3D models with thumbnails directly in Chrome, Edge, Brave, Firefox, or Safari on Windows, macOS, or Linux — zero cloud uploads." />
+  <meta property="og:image" content="https://zlomorda.net/stlker-web/img/cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="canonical" href="https://zlomorda.net/stlker-web/browse-stl-folder-in-browser/" />
+  <link rel="icon" type="image/jpeg" href="../img/logo.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Browse an Entire Folder of STL & 3MF Files in Your Browser (Windows, Mac, Linux)",
+    "description": "How to browse whole folders of STL, 3MF, STEP, 3DM, OBJ, and G-code files with thumbnails directly in your browser on Windows, macOS, or Linux without cloud uploads.",
+    "image": "https://zlomorda.net/stlker-web/img/cover.jpg",
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "url": "https://zlomorda.net/stlker-web/browse-stl-folder-in-browser/",
+    "author": {
+      "@type": "Person",
+      "name": "Zlomorda",
+      "url": "https://zlomorda.net/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Zlomorda",
+      "url": "https://zlomorda.net/"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../../assets/css/theme.css" />
+  <link rel="stylesheet" href="../../assets/css/stlker.css" />
+  <style>
+    .article-wrap {
+      padding: 52px 0 24px;
+      max-width: 760px;
+    }
+    .article-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .article-wrap h1 {
+      margin: 0 0 18px;
+      font-size: clamp(1.75rem, 3.6vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .article-wrap h2 {
+      margin: 36px 0 12px;
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .article-wrap p,
+    .article-wrap li {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.72;
+    }
+    .article-wrap strong {
+      color: var(--text);
+    }
+    .article-wrap ul,
+    .article-wrap ol {
+      padding-left: 20px;
+      margin: 12px 0 16px;
+      display: grid;
+      gap: 9px;
+    }
+    .article-cta {
+      margin-top: 36px;
+      padding: 26px 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .article-cta h2 {
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+    .article-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a href="../" class="nav-link">← STLker Web</a>
+        <span class="brand-sep hide-mobile">/</span>
+        <span class="nav-link hide-mobile" style="color:var(--text);" data-i18n="nav_guide">Browse STL Folders</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="nav-dropdown">
+          <button type="button" class="dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            <span data-i18n="nav_projects">Projects</span>
+            <svg class="dropdown-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="projects-dropdown-menu" class="dropdown-menu" role="menu"></div>
+        </div>
+        <a href="../app/" class="btn btn-primary btn-sm" data-i18n="nav_launch">Launch Free</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="ru" aria-pressed="false">RU</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <article class="article-wrap">
+        <div class="article-meta" data-i18n="meta">Guide · Windows · macOS · Linux · Zero Install</div>
+
+        <h1 data-i18n="h1">How to Browse an Entire Folder of STL &amp; 3MF Files in Your Browser</h1>
+
+        <p data-i18n-html="p1">
+          Whether you are on <strong>macOS</strong>, <strong>Linux</strong>, a <strong>Chromebook</strong>, or a locked-down <strong>Windows</strong> PC where you can't install desktop software, browsing a folder full of <span class="kbd">.stl</span> and <span class="kbd">.3mf</span> files is frustrating. Standard online STL viewers only let you inspect one single file at a time — and require uploading it to a remote server.
+        </p>
+
+        <p data-i18n="p2">
+          With modern browser APIs and WebAssembly, you no longer need to install anything or upload your models. You can open an entire local folder of 3D files right inside a browser tab and browse it like a visual gallery.
+        </p>
+
+        <h2 data-i18n="h2_1">Why STLker Web Works Differently from Regular Online Viewers</h2>
+        <ul>
+          <li data-i18n-html="d1"><strong>Whole folders + subfolders at once:</strong> Open a parent directory containing hundreds of models and navigate the folder tree with instant visual thumbnails.</li>
+          <li data-i18n-html="d2"><strong>16+ 3D &amp; CAD formats side by side:</strong> Not just <span class="kbd">.stl</span> — also <span class="kbd">.3mf</span>, <span class="kbd">.gcode.3mf</span>, <span class="kbd">.gcode</span>, <span class="kbd">.step</span>/<span class="kbd">.stp</span>, <span class="kbd">.3dm</span>, <span class="kbd">.obj</span>, <span class="kbd">.glb</span>, <span class="kbd">.fbx</span>, plus embedded previews for Fusion 360, SolidWorks, Inventor, and KOMPAS-3D.</li>
+          <li data-i18n-html="d3"><strong>Zero uploads — 100% local:</strong> Files stay on your drive. All 3D rendering happens locally via Three.js and WebAssembly, and you can even download the 6.3 MB offline ZIP to run without internet.</li>
+          <li data-i18n-html="d4"><strong>Fast cached thumbnails:</strong> Previews are cached in browser IndexedDB without cluttering your folders — or optionally exported to <span class="kbd">_stlker_previews</span> folders in Chromium browsers (Chrome, Edge, Brave, Opera, Vivaldi).</li>
+        </ul>
+
+        <h2 data-i18n="h2_2">How to Browse Your 3D Library in 30 Seconds</h2>
+        <ol>
+          <li data-i18n-html="s1"><strong>Open STLker Web:</strong> Go to <a href="../app/" style="color:var(--accent);">STLker Web</a> (best experience in Chrome, Edge, or Brave; Firefox and Safari are also supported).</li>
+          <li data-i18n-html="s2"><strong>Pick your local 3D folder:</strong> Click to select your downloads or STL archive folder. Your browser grants read access locally — nothing leaves your PC.</li>
+          <li data-i18n-html="s3"><strong>Filter, orbit &amp; inspect:</strong> Scroll through thumbnails, click any model to rotate in 3D, check exact dimensions (X × Y × Z), or scrub through G-code layers.</li>
+        </ol>
+
+        <h2 data-i18n="h2_3">Web Version vs. STLker Desktop on Windows</h2>
+        <p data-i18n="p3">
+          STLker Web is completely free and works on any OS as a quick viewer and trial of STLker. If you use Windows 10/11 daily and want to organize thousands of models with a Dual-Pane file manager (move, copy, rename, Recycle Bin undo), 1-click launch to Bambu Studio / OrcaSlicer / PrusaSlicer / Cura, filament weight calculation, and global Ctrl+K search, upgrade to STLker Desktop ($17 one-time).
+        </p>
+
+        <div class="article-cta">
+          <h2 data-i18n="cta_title">Try it on your own STL folder</h2>
+          <p data-i18n="cta_desc">
+            No installation, no account, no cloud uploads. Open your local 3D folder in seconds.
+          </p>
+          <div class="article-cta-actions">
+            <a href="../app/" class="btn btn-primary" data-i18n="cta_web">Launch STLker Web (Free) →</a>
+            <a href="../../stlker/" class="btn btn-secondary" data-i18n="cta_desktop">Explore STLker Desktop ($17)</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Zlomorda · STLker Web</span>
+      <div class="footer-links">
+        <a href="../">STLker Web</a>
+        <a href="../view-step-files-in-browser/" data-i18n="footer_g1">STEP Viewer</a>
+        <a href="../gcode-viewer-online-offline/" data-i18n="footer_g2">Local G-code Viewer</a>
+        <a href="../../stlker/">STLker Desktop</a>
+        <a href="../../privacy/" data-i18n="footer_privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/projects.js"></script>
+  <script>
+    window.I18N.register({
+      en: {
+        page_title: 'How to Browse an Entire Folder of STL & 3MF Files in Your Browser (Windows, Mac, Linux)',
+        nav_guide: 'Browse STL Folders',
+        nav_projects: 'Projects',
+        nav_launch: 'Launch Free',
+        meta: 'Guide · Windows · macOS · Linux · Zero Install',
+        h1: 'How to Browse an Entire Folder of STL & 3MF Files in Your Browser',
+        p1: 'Whether you are on <strong>macOS</strong>, <strong>Linux</strong>, a <strong>Chromebook</strong>, or a locked-down <strong>Windows</strong> PC where you can\'t install desktop software, browsing a folder full of <span class="kbd">.stl</span> and <span class="kbd">.3mf</span> files is frustrating. Standard online STL viewers only let you inspect one single file at a time — and require uploading it to a remote server.',
+        p2: 'With modern browser APIs and WebAssembly, you no longer need to install anything or upload your models. You can open an entire local folder of 3D files right inside a browser tab and browse it like a visual gallery.',
+        h2_1: 'Why STLker Web Works Differently from Regular Online Viewers',
+        d1: '<strong>Whole folders + subfolders at once:</strong> Open a parent directory containing hundreds of models and navigate the folder tree with instant visual thumbnails.',
+        d2: '<strong>16+ 3D &amp; CAD formats side by side:</strong> Not just <span class="kbd">.stl</span> — also <span class="kbd">.3mf</span>, <span class="kbd">.gcode.3mf</span>, <span class="kbd">.gcode</span>, <span class="kbd">.step</span>/<span class="kbd">.stp</span>, <span class="kbd">.3dm</span>, <span class="kbd">.obj</span>, <span class="kbd">.glb</span>, <span class="kbd">.fbx</span>, plus embedded previews for Fusion 360, SolidWorks, Inventor, and KOMPAS-3D.',
+        d3: '<strong>Zero uploads — 100% local:</strong> Files stay on your drive. All 3D rendering happens locally via Three.js and WebAssembly, and you can even download the 6.3 MB offline ZIP to run without internet.',
+        d4: '<strong>Fast cached thumbnails:</strong> Previews are cached in browser IndexedDB without cluttering your folders — or optionally exported to <span class="kbd">_stlker_previews</span> folders in Chromium browsers (Chrome, Edge, Brave, Opera, Vivaldi).',
+        h2_2: 'How to Browse Your 3D Library in 30 Seconds',
+        s1: '<strong>Open STLker Web:</strong> Go to <a href="../app/" style="color:var(--accent);">STLker Web</a> (best experience in Chrome, Edge, or Brave; Firefox and Safari are also supported).',
+        s2: '<strong>Pick your local 3D folder:</strong> Click to select your downloads or STL archive folder. Your browser grants read access locally — nothing leaves your PC.',
+        s3: '<strong>Filter, orbit &amp; inspect:</strong> Scroll through thumbnails, click any model to rotate in 3D, check exact dimensions (X × Y × Z), or scrub through G-code layers.',
+        h2_3: 'Web Version vs. STLker Desktop on Windows',
+        p3: 'STLker Web is completely free and works on any OS as a quick viewer and trial of STLker. If you use Windows 10/11 daily and want to organize thousands of models with a Dual-Pane file manager (move, copy, rename, Recycle Bin undo), 1-click launch to Bambu Studio / OrcaSlicer / PrusaSlicer / Cura, filament weight calculation, and global Ctrl+K search, upgrade to STLker Desktop ($17 one-time).',
+        cta_title: 'Try it on your own STL folder',
+        cta_desc: 'No installation, no account, no cloud uploads. Open your local 3D folder in seconds.',
+        cta_web: 'Launch STLker Web (Free) →',
+        cta_desktop: 'Explore STLker Desktop ($17)',
+        footer_g1: 'STEP Viewer',
+        footer_g2: 'Local G-code Viewer',
+        footer_privacy: 'Privacy',
+      },
+      ru: {
+        page_title: 'Как просматривать целую папку с STL и 3MF в браузере (Windows, macOS, Linux)',
+        nav_guide: 'Папки STL в браузере',
+        nav_projects: 'Проекты',
+        nav_launch: 'Открыть бесплатно',
+        meta: 'Гайд · Windows · macOS · Linux · Без установки',
+        h1: 'Как просматривать целую папку с STL и 3MF в браузере',
+        p1: 'На <strong>macOS</strong>, <strong>Linux</strong>, <strong>Chromebook</strong> или рабочем ПК с <strong>Windows</strong>, куда нельзя ставить программы, разбирать папку с <span class="kbd">.stl</span> и <span class="kbd">.3mf</span> неудобно. Обычные онлайн-просмотрщики позволяют загружать только по одному файлу — и отправляют его на чужой сервер.',
+        p2: 'Благодаря современным браузерным API и WebAssembly больше не нужно ничего устанавливать или загружать в облако. Можно открыть сразу всю локальную папку с 3D-моделями прямо во вкладке браузера в виде визуальной галереи.',
+        h2_1: 'Чем STLker Web отличается от обычных онлайн-просмотрщиков',
+        d1: '<strong>Целые папки и подпапки сразу:</strong> откройте корневой каталог на сотни моделей и листайте дерево папок с мгновенными миниатюрами.',
+        d2: '<strong>16+ 3D и CAD форматов рядом:</strong> не только <span class="kbd">.stl</span>, но и <span class="kbd">.3mf</span>, <span class="kbd">.gcode.3mf</span>, <span class="kbd">.gcode</span>, <span class="kbd">.step</span>/<span class="kbd">.stp</span>, <span class="kbd">.3dm</span>, <span class="kbd">.obj</span>, <span class="kbd">.glb</span>, <span class="kbd">.fbx</span> + встроенные превью Fusion 360, SolidWorks, Inventor и КОМПАС-3D.',
+        d3: '<strong>Ноль загрузок — 100% локально:</strong> файлы остаются на вашем диске, рендер идёт локально через Three.js и WebAssembly. При желании можно скачать офлайн ZIP (6.3 МБ) и работать без интернета.',
+        d4: '<strong>Быстрый кэш миниатюр:</strong> превью сохраняются в кэше браузера IndexedDB без мусора в папках — или по желанию экспортируются в <span class="kbd">_stlker_previews</span> в Chromium-браузерах (Chrome, Edge, Brave, Opera, Vivaldi, Яндекс).',
+        h2_2: 'Как открыть библиотеку моделей за 30 секунд',
+        s1: '<strong>Откройте STLker Web:</strong> перейдите в <a href="../app/" style="color:var(--accent);">STLker Web</a> (лучше всего в Chrome, Edge или Brave; Firefox и Safari тоже работают).',
+        s2: '<strong>Выберите локальную папку:</strong> укажите папку с загрузками или архивом STL. Браузер откроет её локально — файлы не покидают компьютер.',
+        s3: '<strong>Листайте и осматривайте в 3D:</strong> кликайте на превью, вращайте модели, проверяйте точные габариты (X × Y × Z) и слои G-code.',
+        h2_3: 'Веб-версия против STLker Desktop на Windows',
+        p3: 'STLker Web полностью бесплатен и работает на любой ОС как быстрый просмотрщик и пробная версия STLker. Если вы каждый день работаете на Windows 10/11 и нужны двухпанельный менеджер (перенос, копирование, отмена удаления), запуск в Bambu Studio / OrcaSlicer / PrusaSlicer / Cura в 1 клик, расчёт веса филамента и глобальный поиск Ctrl+K — переходите на STLker Desktop ($17 разово).',
+        cta_title: 'Попробуйте на своей папке с STL',
+        cta_desc: 'Без установки, регистрации и загрузок в облако. Откройте локальную папку с моделями за секунды.',
+        cta_web: 'Запустить STLker Web (Бесплатно) →',
+        cta_desktop: 'Подробнее о STLker Desktop ($17)',
+        footer_g1: 'Просмотр STEP',
+        footer_g2: 'Просмотрщик G-code',
+        footer_privacy: 'Приватность',
+      },
+    });
+    window.I18N.init();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b379332b94f84325a83b1bab42e145f4"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -27,7 +27,22 @@
   </url>
   <url>
     <loc>https://zlomorda.net/stlker-web/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zlomorda.net/stlker-web/view-step-files-in-browser/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zlomorda.net/stlker-web/gcode-viewer-online-offline/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zlomorda.net/stlker-web/browse-stl-folder-in-browser/</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
