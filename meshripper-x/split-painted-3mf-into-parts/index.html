@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-title-key="page_title" data-root="../.." data-project="meshripper-x">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Split a Painted 3MF into Separate STL Parts (Bambu Studio, OrcaSlicer &amp; PrusaSlicer)</title>
+  <meta name="description" content="Painted a model in Bambu Studio, OrcaSlicer, or PrusaSlicer and want to export each color as a separate STL part? Learn why slicers can't split paint zones and how to do it offline with MeshRipper X." />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://zlomorda.net/meshripper-x/split-painted-3mf-into-parts/" />
+  <meta property="og:title" content="How to Split a Painted 3MF into Separate STL Parts" />
+  <meta property="og:description" content="Convert painted 3MF files from Bambu Studio, OrcaSlicer, and PrusaSlicer into separate printable STL parts with seams, tolerances, and alignment pins." />
+  <meta property="og:image" content="https://zlomorda.net/meshripper-x/img/cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="canonical" href="https://zlomorda.net/meshripper-x/split-painted-3mf-into-parts/" />
+  <link rel="icon" type="image/png" href="../img/logo.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Split a Painted 3MF into Separate STL Parts (Bambu Studio, OrcaSlicer & PrusaSlicer)",
+    "description": "Why slicers cannot split painted 3MF color zones into separate STL geometry and how to split painted 3MF files offline with seams, clearance gaps, and alignment pins.",
+    "image": "https://zlomorda.net/meshripper-x/img/cover.png",
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "url": "https://zlomorda.net/meshripper-x/split-painted-3mf-into-parts/",
+    "author": {
+      "@type": "Person",
+      "name": "Zlomorda",
+      "url": "https://zlomorda.net/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Zlomorda",
+      "url": "https://zlomorda.net/"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../../assets/css/theme.css" />
+  <link rel="stylesheet" href="../../assets/css/stlker.css" />
+  <style>
+    .article-wrap {
+      padding: 52px 0 24px;
+      max-width: 760px;
+    }
+    .article-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .article-wrap h1 {
+      margin: 0 0 18px;
+      font-size: clamp(1.75rem, 3.6vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .article-wrap h2 {
+      margin: 36px 0 12px;
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .article-wrap p,
+    .article-wrap li {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.72;
+    }
+    .article-wrap strong {
+      color: var(--text);
+    }
+    .article-wrap ul,
+    .article-wrap ol {
+      padding-left: 20px;
+      margin: 12px 0 16px;
+      display: grid;
+      gap: 9px;
+    }
+    .article-figure {
+      margin: 26px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .article-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .article-figure figcaption {
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+    .article-cta {
+      margin-top: 36px;
+      padding: 26px 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .article-cta h2 {
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+    .article-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a href="../" class="nav-link">← MeshRipper X</a>
+        <span class="brand-sep hide-mobile">/</span>
+        <span class="nav-link hide-mobile" style="color:var(--text);" data-i18n="nav_guide">Painted 3MF Guide</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="nav-dropdown">
+          <button type="button" class="dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            <span data-i18n="nav_projects">Projects</span>
+            <svg class="dropdown-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="projects-dropdown-menu" class="dropdown-menu" role="menu"></div>
+        </div>
+        <a href="../app/" class="btn btn-primary btn-sm" data-i18n="nav_open">Open Web App</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="ru" aria-pressed="false">RU</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <article class="article-wrap">
+        <div class="article-meta" data-i18n="meta">Guide · Bambu Studio · OrcaSlicer · PrusaSlicer</div>
+
+        <h1 data-i18n="h1">How to Split a Painted 3MF into Separate STL Parts</h1>
+
+        <p data-i18n-html="p1">
+          You download a great multicolor model from MakerWorld or Printables, or spend an hour painting an <span class="kbd">.stl</span> in <strong>Bambu Studio</strong>, <strong>OrcaSlicer</strong>, or <strong>PrusaSlicer</strong>. Then you right-click the model and click <em>Split → To objects</em> or <em>Split → To parts</em> — and nothing happens.
+        </p>
+
+        <p data-i18n="p2">
+          Instead of giving you separate printable pieces for each color, the slicer keeps it as one solid shell. Here is why painted 3MF files behave this way and how to split them into clean, ready-to-print STL parts in a few clicks.
+        </p>
+
+        <h2 data-i18n="h2_1">Why Slicers Cannot Split Painted 3MF Zones</h2>
+        <p data-i18n-html="p3">
+          When you use the Color Painting tool in Bambu Studio, OrcaSlicer, or PrusaSlicer, the slicer does <strong>not</strong> cut the underlying 3D mesh into separate solids. Instead, it attaches per-triangle paint tags (<span class="kbd">paint_color</span> metadata) to the surface of a single mesh inside the <span class="kbd">.3mf</span> archive.
+        </p>
+        <ul>
+          <li data-i18n-html="li1"><strong>One shell, surface tags only:</strong> Because the geometry is still one continuous mesh, <em>Split to parts</em> sees only one solid body.</li>
+          <li data-i18n-html="li2"><strong>No internal walls or clearances:</strong> Even if you manually separated the surface triangles in Blender, you would end up with hollow, open-backed shells with zero tolerance gap between mating faces.</li>
+          <li data-i18n-html="li3"><strong>No connectors:</strong> Separating colors cleanly for assembly also requires solid caps, interlocking seams, and alignment pins so parts don't slide around during gluing.</li>
+        </ul>
+
+        <h2 data-i18n="h2_2">How to Split a Painted 3MF into Printable STL Parts</h2>
+        <p data-i18n="p4">
+          MeshRipper X reads slicer paint metadata directly from your .3mf file, reconstructs solid watertight geometry for every color zone, and adds seams, tolerances, and alignment pins automatically — 100% locally in your browser.
+        </p>
+
+        <figure class="article-figure">
+          <img src="../img/cover.png" alt="MeshRipper X splitting a painted 3D model into separate color parts with seams and pins" loading="lazy" />
+          <figcaption data-i18n="fig_cap">MeshRipper X imports painted 3MF color zones and splits them into separate watertight STL parts with alignment pins.</figcaption>
+        </figure>
+
+        <ol>
+          <li data-i18n-html="step1"><strong>Save your painted project as .3mf:</strong> In Bambu Studio, OrcaSlicer, or PrusaSlicer, save or export the painted model as a <span class="kbd">.3mf</span> file.</li>
+          <li data-i18n-html="step2"><strong>Open it in MeshRipper X:</strong> Launch the <a href="../app/" style="color:var(--accent);">free web version</a> or the Chrome extension and drop your <span class="kbd">.3mf</span> onto the viewport. Your existing color zones load automatically (up to 12 colors).</li>
+          <li data-i18n-html="step3"><strong>Refine zones if needed:</strong> Use Smart Fill, Island Fill, or the 3D Brush to clean up tiny stray spots or combine colors before cutting.</li>
+          <li data-i18n-html="step4"><strong>Set seam style, clearance &amp; pins:</strong> Pick flat or interlocking seams with boundary smoothing, dial in the fit clearance (<span class="kbd">0.01 mm – 0.60 mm</span>), and enable automatic cylindrical, square, or triangular alignment pins.</li>
+          <li data-i18n-html="step5"><strong>Inspect &amp; export ZIP:</strong> Check internal joints using <strong>X-Ray</strong> and <strong>Explode</strong> preview, then export all auto-repaired binary <span class="kbd">.stl</span> parts individually or in one ZIP archive.</li>
+        </ol>
+
+        <h2 data-i18n="h2_3">Tips for Clean Results on MakerWorld &amp; Slicer 3MF Files</h2>
+        <ul>
+          <li data-i18n-html="tip1"><strong>Use 0.15–0.20 mm clearance as a starting point:</strong> For typical 0.4 mm FDM nozzles printing PLA or PETG, a <span class="kbd">0.15–0.20 mm</span> gap gives a snug fit without sanding.</li>
+          <li data-i18n-html="tip2"><strong>Slice off parts iteratively:</strong> On complex multi-color figures, you can cut one color zone at a time while keeping the remaining painted colors intact.</li>
+          <li data-i18n-html="tip3"><strong>100% private &amp; offline:</strong> Your .3mf files are processed locally on your machine — nothing is uploaded to any cloud server.</li>
+        </ul>
+
+        <div class="article-cta">
+          <h2 data-i18n="cta_title">Split your painted .3MF right now</h2>
+          <p data-i18n="cta_desc">
+            Open MeshRipper X directly in your browser with zero installation, or add the free offline Chrome extension for 1-click access anytime.
+          </p>
+          <div class="article-cta-actions">
+            <a href="../app/" class="btn btn-primary" data-i18n="cta_web">Open MeshRipper X in Browser →</a>
+            <a href="https://chromewebstore.google.com/detail/ljmimfddllmgipfcbebbbepmhlapnnpm?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="cta_chrome">Install Chrome Extension (Free)</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Zlomorda · MeshRipper X</span>
+      <div class="footer-links">
+        <a href="../">MeshRipper X</a>
+        <a href="../multicolor-3d-printing-without-ams/" data-i18n="footer_g2">Multicolor Without AMS</a>
+        <a href="../cut-stl-with-pins-and-tolerances/" data-i18n="footer_g3">Cut STL with Pins</a>
+        <a href="https://www.reddit.com/r/Zlomorda/" target="_blank" rel="noopener noreferrer">Reddit</a>
+        <a href="https://www.youtube.com/@layerandlayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="../../privacy/" data-i18n="footer_privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/projects.js"></script>
+  <script>
+    window.I18N.register({
+      en: {
+        page_title: 'How to Split a Painted 3MF into Separate STL Parts (Bambu Studio, OrcaSlicer & PrusaSlicer)',
+        nav_guide: 'Painted 3MF Guide',
+        nav_projects: 'Projects',
+        nav_open: 'Open Web App',
+        meta: 'Guide · Bambu Studio · OrcaSlicer · PrusaSlicer',
+        h1: 'How to Split a Painted 3MF into Separate STL Parts',
+        p1: 'You download a great multicolor model from MakerWorld or Printables, or spend an hour painting an <span class="kbd">.stl</span> in <strong>Bambu Studio</strong>, <strong>OrcaSlicer</strong>, or <strong>PrusaSlicer</strong>. Then you right-click the model and click <em>Split → To objects</em> or <em>Split → To parts</em> — and nothing happens.',
+        p2: 'Instead of giving you separate printable pieces for each color, the slicer keeps it as one solid shell. Here is why painted 3MF files behave this way and how to split them into clean, ready-to-print STL parts in a few clicks.',
+        h2_1: 'Why Slicers Cannot Split Painted 3MF Zones',
+        p3: 'When you use the Color Painting tool in Bambu Studio, OrcaSlicer, or PrusaSlicer, the slicer does <strong>not</strong> cut the underlying 3D mesh into separate solids. Instead, it attaches per-triangle paint tags (<span class="kbd">paint_color</span> metadata) to the surface of a single mesh inside the <span class="kbd">.3mf</span> archive.',
+        li1: '<strong>One shell, surface tags only:</strong> Because the geometry is still one continuous mesh, <em>Split to parts</em> sees only one solid body.',
+        li2: '<strong>No internal walls or clearances:</strong> Even if you manually separated the surface triangles in Blender, you would end up with hollow, open-backed shells with zero tolerance gap between mating faces.',
+        li3: '<strong>No connectors:</strong> Separating colors cleanly for assembly also requires solid caps, interlocking seams, and alignment pins so parts don\'t slide around during gluing.',
+        h2_2: 'How to Split a Painted 3MF into Printable STL Parts',
+        p4: 'MeshRipper X reads slicer paint metadata directly from your .3mf file, reconstructs solid watertight geometry for every color zone, and adds seams, tolerances, and alignment pins automatically — 100% locally in your browser.',
+        fig_cap: 'MeshRipper X imports painted 3MF color zones and splits them into separate watertight STL parts with alignment pins.',
+        step1: '<strong>Save your painted project as .3mf:</strong> In Bambu Studio, OrcaSlicer, or PrusaSlicer, save or export the painted model as a <span class="kbd">.3mf</span> file.',
+        step2: '<strong>Open it in MeshRipper X:</strong> Launch the <a href="../app/" style="color:var(--accent);">free web version</a> or the Chrome extension and drop your <span class="kbd">.3mf</span> onto the viewport. Your existing color zones load automatically (up to 12 colors).',
+        step3: '<strong>Refine zones if needed:</strong> Use Smart Fill, Island Fill, or the 3D Brush to clean up tiny stray spots or combine colors before cutting.',
+        step4: '<strong>Set seam style, clearance &amp; pins:</strong> Pick flat or interlocking seams with boundary smoothing, dial in the fit clearance (<span class="kbd">0.01 mm – 0.60 mm</span>), and enable automatic cylindrical, square, or triangular alignment pins.',
+        step5: '<strong>Inspect &amp; export ZIP:</strong> Check internal joints using <strong>X-Ray</strong> and <strong>Explode</strong> preview, then export all auto-repaired binary <span class="kbd">.stl</span> parts individually or in one ZIP archive.',
+        h2_3: 'Tips for Clean Results on MakerWorld & Slicer 3MF Files',
+        tip1: '<strong>Use 0.15–0.20 mm clearance as a starting point:</strong> For typical 0.4 mm FDM nozzles printing PLA or PETG, a <span class="kbd">0.15–0.20 mm</span> gap gives a snug fit without sanding.',
+        tip2: '<strong>Slice off parts iteratively:</strong> On complex multi-color figures, you can cut one color zone at a time while keeping the remaining painted colors intact.',
+        tip3: '<strong>100% private &amp; offline:</strong> Your .3mf files are processed locally on your machine — nothing is uploaded to any cloud server.',
+        cta_title: 'Split your painted .3MF right now',
+        cta_desc: 'Open MeshRipper X directly in your browser with zero installation, or add the free offline Chrome extension for 1-click access anytime.',
+        cta_web: 'Open MeshRipper X in Browser →',
+        cta_chrome: 'Install Chrome Extension (Free)',
+        footer_g2: 'Multicolor Without AMS',
+        footer_g3: 'Cut STL with Pins',
+        footer_privacy: 'Privacy',
+      },
+      ru: {
+        page_title: 'Как разделить раскрашенный 3MF на отдельные STL-детали (Bambu Studio, OrcaSlicer, PrusaSlicer)',
+        nav_guide: 'Гайд по .3MF',
+        nav_projects: 'Проекты',
+        nav_open: 'Открыть в браузере',
+        meta: 'Гайд · Bambu Studio · OrcaSlicer · PrusaSlicer',
+        h1: 'Как разделить раскрашенный 3MF на отдельные STL-детали',
+        p1: 'Вы скачиваете классную цветную модель с MakerWorld или Printables — или час раскрашиваете <span class="kbd">.stl</span> в <strong>Bambu Studio</strong>, <strong>OrcaSlicer</strong> или <strong>PrusaSlicer</strong>. Потом нажимаете правой кнопкой <em>Разделить → На объекты</em> или <em>На части</em> — и ничего не происходит.',
+        p2: 'Вместо отдельных печатных деталей под каждый цвет слайсер оставляет модель единым куском. Разбираем, почему так устроены раскрашенные 3MF-файлы и как разрезать их на готовые STL-детали за пару кликов.',
+        h2_1: 'Почему слайсеры не умеют разделять раскрашенные зоны 3MF',
+        p3: 'Когда вы красите модель кистью или заливкой в Bambu Studio, OrcaSlicer или PrusaSlicer, слайсер <strong>не разрезает</strong> 3D-сетку на отдельные тела. Он просто записывает метки цвета (<span class="kbd">paint_color</span>) на треугольники поверхности одной цельной оболочки внутри <span class="kbd">.3mf</span>.',
+        li1: '<strong>Одна оболочка и поверхностные метки:</strong> геометрически это всё ещё один объект, поэтому <em>Разделить на части</em> не видит отдельных деталей.',
+        li2: '<strong>Нет внутренних стенок и зазоров:</strong> даже если отделить цветные полигоны вручную в Blender, получатся полые незамкнутые «скорлупки» без допусков на посадку.',
+        li3: '<strong>Нет соединителей:</strong> чтобы детали аккуратно собирались после печати, нужны замкнутые торцы, швы и направляющие штифты.',
+        h2_2: 'Как разрезать раскрашенный 3MF на печатные STL-детали',
+        p4: 'MeshRipper X читает метаданные раскраски прямо из .3mf, строит замкнутые объёмные детали под каждый цвет и автоматически добавляет швы, зазоры и штифты — полностью локально в браузере.',
+        fig_cap: 'MeshRipper X импортирует раскраску из 3MF и делит модель на отдельные замкнутые STL-детали со штифтами.',
+        step1: '<strong>Сохраните раскрашенный проект в .3mf:</strong> в Bambu Studio, OrcaSlicer или PrusaSlicer сохраните модель как <span class="kbd">.3mf</span>.',
+        step2: '<strong>Откройте файл в MeshRipper X:</strong> запустите <a href="../app/" style="color:var(--accent);">бесплатную веб-версию</a> или расширение Chrome и перетащите <span class="kbd">.3mf</span> в окно. Все цветные зоны подтянутся автоматически (до 12 цветов).',
+        step3: '<strong>При необходимости подправьте зоны:</strong> используйте Smart Fill, заливку островов или 3D-кисть, чтобы убрать случайные пятна или объединить цвета.',
+        step4: '<strong>Настройте швы, зазоры и штифты:</strong> выберите плоский или замковый шов со сглаживанием границы, задайте допуск на посадку (<span class="kbd">0.01 – 0.60 мм</span>) и включите автоматические цилиндрические, квадратные или треугольные штифты.',
+        step5: '<strong>Проверьте стыки и скачайте ZIP:</strong> осмотрите внутренние соединения в режимах <strong>X-Ray</strong> и <strong>Разнесённый вид</strong>, затем экспортируйте авто-отремонтированные <span class="kbd">.stl</span> по отдельности или одним ZIP-архивом.',
+        h2_3: 'Советы для чистой сборки моделей с MakerWorld и слайсеров',
+        tip1: '<strong>Начинайте с зазора 0.15–0.20 мм:</strong> для стандартного сопла 0.4 мм (PLA / PETG) допуск <span class="kbd">0.15–0.20 мм</span> обычно даёт плотную посадку без доработки напильником.',
+        tip2: '<strong>Отрезайте части пошагово:</strong> на сложных фигурках можно отделять цвета по одному — оставшаяся раскраска на основной модели сохраняется.',
+        tip3: '<strong>100% локально и приватно:</strong> ваши .3mf обрабатываются прямо на вашем ПК и никуда не загружаются.',
+        cta_title: 'Разделите свой раскрашенный .3MF прямо сейчас',
+        cta_desc: 'Откройте MeshRipper X в браузере без установки или добавьте бесплатное офлайн-расширение Chrome для запуска в 1 клик.',
+        cta_web: 'Открыть MeshRipper X в браузере →',
+        cta_chrome: 'Установить в Chrome (Бесплатно)',
+        footer_g2: 'Многоцветность без AMS',
+        footer_g3: 'Резка STL со штифтами',
+        footer_privacy: 'Приватность',
+      },
+    });
+    window.I18N.init();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b379332b94f84325a83b1bab42e145f4"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

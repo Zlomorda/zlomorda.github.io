@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" data-title-key="page_title" data-root="../.." data-project="meshripper-x">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multicolor 3D Printing Without AMS (and With Zero Purge Waste)</title>
+  <meta name="description" content="Print multicolor 3D models on any single-extruder printer — or eliminate AMS purge poop and multi-day swap times — by splitting STL and 3MF models by color into snap-fit parts." />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://zlomorda.net/meshripper-x/multicolor-3d-printing-without-ams/" />
+  <meta property="og:title" content="Multicolor 3D Printing Without AMS (and With Zero Purge Waste)" />
+  <meta property="og:description" content="Why splitting a 3D model by color beats filament swaps: zero purge waste, faster prints, and clean assembly with alignment pins on any 3D printer." />
+  <meta property="og:image" content="https://zlomorda.net/meshripper-x/img/cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="canonical" href="https://zlomorda.net/meshripper-x/multicolor-3d-printing-without-ams/" />
+  <link rel="icon" type="image/png" href="../img/logo.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Multicolor 3D Printing Without AMS (and With Zero Purge Waste)",
+    "description": "How to print multicolor 3D models without an AMS or MMU — and avoid massive purge waste — by splitting STL and 3MF files by color with interlocking seams and alignment pins.",
+    "image": "https://zlomorda.net/meshripper-x/img/cover.png",
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "url": "https://zlomorda.net/meshripper-x/multicolor-3d-printing-without-ams/",
+    "author": {
+      "@type": "Person",
+      "name": "Zlomorda",
+      "url": "https://zlomorda.net/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Zlomorda",
+      "url": "https://zlomorda.net/"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../../assets/css/theme.css" />
+  <link rel="stylesheet" href="../../assets/css/stlker.css" />
+  <style>
+    .article-wrap {
+      padding: 52px 0 24px;
+      max-width: 760px;
+    }
+    .article-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .article-wrap h1 {
+      margin: 0 0 18px;
+      font-size: clamp(1.75rem, 3.6vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .article-wrap h2 {
+      margin: 36px 0 12px;
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .article-wrap p,
+    .article-wrap li {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.72;
+    }
+    .article-wrap strong {
+      color: var(--text);
+    }
+    .article-wrap ul,
+    .article-wrap ol {
+      padding-left: 20px;
+      margin: 12px 0 16px;
+      display: grid;
+      gap: 9px;
+    }
+    .article-cta {
+      margin-top: 36px;
+      padding: 26px 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .article-cta h2 {
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+    .article-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a href="../" class="nav-link">← MeshRipper X</a>
+        <span class="brand-sep hide-mobile">/</span>
+        <span class="nav-link hide-mobile" style="color:var(--text);" data-i18n="nav_guide">Zero-Purge Guide</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="nav-dropdown">
+          <button type="button" class="dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            <span data-i18n="nav_projects">Projects</span>
+            <svg class="dropdown-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="projects-dropdown-menu" class="dropdown-menu" role="menu"></div>
+        </div>
+        <a href="../app/" class="btn btn-primary btn-sm" data-i18n="nav_open">Open Web App</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="ru" aria-pressed="false">RU</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <article class="article-wrap">
+        <div class="article-meta" data-i18n="meta">Guide · Single-Extruder · Zero Purge Waste</div>
+
+        <h1 data-i18n="h1">Multicolor 3D Printing Without AMS (and With Zero Purge Waste)</h1>
+
+        <p data-i18n="p1">
+          Multi-filament systems like Bambu AMS, Prusa MMU, Creality CFS, and Anycubic ACE Pro made color 3D printing mainstream — but they come with a massive hidden cost. A single 80-gram figurine with 4 colors can easily generate 200+ grams of flushed plastic waste and stretch a 3-hour print into an 18-hour marathon.
+        </p>
+
+        <p data-i18n="p2">
+          And if you own a single-extruder printer, pause-at-layer-height swaps only work for flat signs and keychains — never for organic models where colors wrap around the sides. There is a much cleaner way: split the model into separate color parts and assemble them after printing.
+        </p>
+
+        <h2 data-i18n="h2_1">AMS Filament Swaps vs. Splitting Models by Color</h2>
+
+        <div class="compare-wrap" style="margin: 18px 0 22px;">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_aspect">Aspect</th>
+                <th data-i18n="th_ams">AMS / MMU Layer Swaps</th>
+                <th data-i18n="th_split">Split by Color (MeshRipper X)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="r1_k">Purge waste ("poop")</td>
+                <td data-i18n="r1_a">Often 1× to 4× model weight</td>
+                <td class="cmp-yes" data-i18n="r1_b">0 g (zero filament swaps)</td>
+              </tr>
+              <tr>
+                <td data-i18n="r2_k">Print time</td>
+                <td data-i18n="r2_a">Slow (hundreds of tool changes)</td>
+                <td class="cmp-yes" data-i18n="r2_b">Fast (standard single-color speed)</td>
+              </tr>
+              <tr>
+                <td data-i18n="r3_k">Printer required</td>
+                <td data-i18n="r3_a">Multi-material unit (AMS / MMU)</td>
+                <td class="cmp-yes" data-i18n="r3_b">Any single-extruder FDM or resin printer</td>
+              </tr>
+              <tr>
+                <td data-i18n="r4_k">Color count</td>
+                <td data-i18n="r4_a">Usually 4 per unit</td>
+                <td class="cmp-yes" data-i18n="r4_b">Up to 12 colors per model</td>
+              </tr>
+              <tr>
+                <td data-i18n="r5_k">Part orientation &amp; finish</td>
+                <td data-i18n="r5_a">Locked to one orientation, color bleed risk</td>
+                <td class="cmp-yes" data-i18n="r5_b">Optimize orientation &amp; material per part</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 data-i18n="h2_2">Extra Advantages People Overlook</h2>
+        <ul>
+          <li data-i18n-html="adv1"><strong>Mix materials freely:</strong> Print the body in matte PLA, transparent accents in clear PETG, and flexible grips in TPU — no temperature conflict in one nozzle.</li>
+          <li data-i18n-html="adv2"><strong>Zero color bleed:</strong> Black next to white stays razor-sharp without increasing flush volumes to 800 mm³.</li>
+          <li data-i18n-html="adv3"><strong>Fewer supports &amp; cleaner surfaces:</strong> Orient each split part flat on the build plate so visible details face up instead of resting on rough support interfaces.</li>
+          <li data-i18n-html="adv4"><strong>Works on resin printers too:</strong> Print individual parts in different resin colors or easily airbrush them separately before snapping together.</li>
+        </ul>
+
+        <h2 data-i18n="h2_3">How to Split Any Model by Color in 4 Steps</h2>
+        <p data-i18n="p3">
+          Traditionally, splitting an organic STL by color meant hours of boolean surgery in Blender or ZBrush. With MeshRipper X, you can do the entire workflow locally in your browser in minutes:
+        </p>
+        <ol>
+          <li data-i18n-html="s1"><strong>Load an STL or painted 3MF:</strong> Drop any <span class="kbd">.stl</span> file to paint from scratch, or import a <span class="kbd">.3mf</span> already painted in Bambu Studio, OrcaSlicer, or PrusaSlicer.</li>
+          <li data-i18n-html="s2"><strong>Paint color zones fast:</strong> Use <strong>Smart Fill</strong> (detects sharp creases by normal angle), <strong>Island Fill</strong>, and the 3D Brush to mark up to 12 color regions.</li>
+          <li data-i18n-html="s3"><strong>Add interlocking seams &amp; pins:</strong> Enable boundary smoothing, set a realistic clearance gap (<span class="kbd">0.15–0.20 mm</span> for FDM), and let MeshRipper X generate alignment pins and sockets automatically.</li>
+          <li data-i18n-html="s4"><strong>Export &amp; print by color:</strong> Download the ZIP of watertight binary <span class="kbd">.stl</span> files, plate each color together in your slicer, and print with zero purge waste.</li>
+        </ol>
+
+        <div class="article-cta">
+          <h2 data-i18n="cta_title">Try zero-waste multicolor printing</h2>
+          <p data-i18n="cta_desc">
+            MeshRipper X is 100% free and runs locally in your browser — no account, no cloud uploads, no Blender required.
+          </p>
+          <div class="article-cta-actions">
+            <a href="../app/" class="btn btn-primary" data-i18n="cta_web">Open MeshRipper X in Browser →</a>
+            <a href="https://chromewebstore.google.com/detail/ljmimfddllmgipfcbebbbepmhlapnnpm?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="cta_chrome">Install Chrome Extension (Free)</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Zlomorda · MeshRipper X</span>
+      <div class="footer-links">
+        <a href="../">MeshRipper X</a>
+        <a href="../split-painted-3mf-into-parts/" data-i18n="footer_g1">Split Painted 3MF</a>
+        <a href="../cut-stl-with-pins-and-tolerances/" data-i18n="footer_g3">Cut STL with Pins</a>
+        <a href="https://www.reddit.com/r/Zlomorda/" target="_blank" rel="noopener noreferrer">Reddit</a>
+        <a href="https://www.youtube.com/@layerandlayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="../../privacy/" data-i18n="footer_privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/projects.js"></script>
+  <script>
+    window.I18N.register({
+      en: {
+        page_title: 'Multicolor 3D Printing Without AMS (and With Zero Purge Waste)',
+        nav_guide: 'Zero-Purge Guide',
+        nav_projects: 'Projects',
+        nav_open: 'Open Web App',
+        meta: 'Guide · Single-Extruder · Zero Purge Waste',
+        h1: 'Multicolor 3D Printing Without AMS (and With Zero Purge Waste)',
+        p1: 'Multi-filament systems like Bambu AMS, Prusa MMU, Creality CFS, and Anycubic ACE Pro made color 3D printing mainstream — but they come with a massive hidden cost. A single 80-gram figurine with 4 colors can easily generate 200+ grams of flushed plastic waste and stretch a 3-hour print into an 18-hour marathon.',
+        p2: 'And if you own a single-extruder printer, pause-at-layer-height swaps only work for flat signs and keychains — never for organic models where colors wrap around the sides. There is a much cleaner way: split the model into separate color parts and assemble them after printing.',
+        h2_1: 'AMS Filament Swaps vs. Splitting Models by Color',
+        th_aspect: 'Aspect',
+        th_ams: 'AMS / MMU Layer Swaps',
+        th_split: 'Split by Color (MeshRipper X)',
+        r1_k: 'Purge waste ("poop")',
+        r1_a: 'Often 1× to 4× model weight',
+        r1_b: '0 g (zero filament swaps)',
+        r2_k: 'Print time',
+        r2_a: 'Slow (hundreds of tool changes)',
+        r2_b: 'Fast (standard single-color speed)',
+        r3_k: 'Printer required',
+        r3_a: 'Multi-material unit (AMS / MMU)',
+        r3_b: 'Any single-extruder FDM or resin printer',
+        r4_k: 'Color count',
+        r4_a: 'Usually 4 per unit',
+        r4_b: 'Up to 12 colors per model',
+        r5_k: 'Part orientation & finish',
+        r5_a: 'Locked to one orientation, color bleed risk',
+        r5_b: 'Optimize orientation & material per part',
+        h2_2: 'Extra Advantages People Overlook',
+        adv1: '<strong>Mix materials freely:</strong> Print the body in matte PLA, transparent accents in clear PETG, and flexible grips in TPU — no temperature conflict in one nozzle.',
+        adv2: '<strong>Zero color bleed:</strong> Black next to white stays razor-sharp without increasing flush volumes to 800 mm³.',
+        adv3: '<strong>Fewer supports &amp; cleaner surfaces:</strong> Orient each split part flat on the build plate so visible details face up instead of resting on rough support interfaces.',
+        adv4: '<strong>Works on resin printers too:</strong> Print individual parts in different resin colors or easily airbrush them separately before snapping together.',
+        h2_3: 'How to Split Any Model by Color in 4 Steps',
+        p3: 'Traditionally, splitting an organic STL by color meant hours of boolean surgery in Blender or ZBrush. With MeshRipper X, you can do the entire workflow locally in your browser in minutes:',
+        s1: '<strong>Load an STL or painted 3MF:</strong> Drop any <span class="kbd">.stl</span> file to paint from scratch, or import a <span class="kbd">.3mf</span> already painted in Bambu Studio, OrcaSlicer, or PrusaSlicer.',
+        s2: '<strong>Paint color zones fast:</strong> Use <strong>Smart Fill</strong> (detects sharp creases by normal angle), <strong>Island Fill</strong>, and the 3D Brush to mark up to 12 color regions.',
+        s3: '<strong>Add interlocking seams &amp; pins:</strong> Enable boundary smoothing, set a realistic clearance gap (<span class="kbd">0.15–0.20 mm</span> for FDM), and let MeshRipper X generate alignment pins and sockets automatically.',
+        s4: '<strong>Export &amp; print by color:</strong> Download the ZIP of watertight binary <span class="kbd">.stl</span> files, plate each color together in your slicer, and print with zero purge waste.',
+        cta_title: 'Try zero-waste multicolor printing',
+        cta_desc: 'MeshRipper X is 100% free and runs locally in your browser — no account, no cloud uploads, no Blender required.',
+        cta_web: 'Open MeshRipper X in Browser →',
+        cta_chrome: 'Install Chrome Extension (Free)',
+        footer_g1: 'Split Painted 3MF',
+        footer_g3: 'Cut STL with Pins',
+        footer_privacy: 'Privacy',
+      },
+      ru: {
+        page_title: 'Многоцветная 3D-печать без AMS и без отходов филамента',
+        nav_guide: 'Печать без AMS',
+        nav_projects: 'Проекты',
+        nav_open: 'Открыть в браузере',
+        meta: 'Гайд · Один экструдер · Ноль отходов',
+        h1: 'Многоцветная 3D-печать без AMS и без отходов филамента',
+        p1: 'Системы смены прутка вроде Bambu AMS, Prusa MMU, Creality CFS и Anycubic ACE Pro сделали цветную печать доступной, но у них есть огромная скрытая цена. Одна фигурка весом 80 г в 4 цвета легко превращается в 200+ г пластиковых отходов и растягивается с 3 часов до 18-часового марафона.',
+        p2: 'А если у вас обычный одноэкструдерный принтер, пауза по высоте слоя подходит только для плоских табличек и брелоков — но не для объёмных фигурок. Есть способ намного чище: разделить модель по цветам на отдельные детали и собрать после печати.',
+        h2_1: 'Смена прутка в AMS против разделения модели по цветам',
+        th_aspect: 'Параметр',
+        th_ams: 'Печать со сменой цвета (AMS / MMU)',
+        th_split: 'Разделение по цветам (MeshRipper X)',
+        r1_k: 'Отходы на очистку (purge)',
+        r1_a: 'Часто в 1–4 раза больше веса модели',
+        r1_b: '0 г (ноль смен филамента)',
+        r2_k: 'Время печати',
+        r2_a: 'Долго (сотни смен цвета)',
+        r2_b: 'Быстро (обычная скорость печати)',
+        r3_k: 'Какой нужен принтер',
+        r3_a: 'Система смены прутка (AMS / MMU)',
+        r3_b: 'Любой одноэкструдерный FDM или фотополимерник',
+        r4_k: 'Количество цветов',
+        r4_a: 'Обычно до 4 на один модуль',
+        r4_b: 'До 12 цветов на одну модель',
+        r5_k: 'Ориентация и качество',
+        r5_a: 'Одна ориентация, риск смешивания цветов',
+        r5_b: 'Своя ориентация и материал под каждую деталь',
+        h2_2: 'Дополнительные плюсы, о которых часто забывают',
+        adv1: '<strong>Комбинируйте разные пластики:</strong> печатайте корпус матовым PLA, вставки прозрачным PETG, а накладки мягким TPU — без конфликта температур в одном сопле.',
+        adv2: '<strong>Никакого подмешивания цвета:</strong> граница чёрного и белого идеально чёткая без завышения объёма продувки.',
+        adv3: '<strong>Меньше поддержек и чище поверхность:</strong> каждую деталь можно развернуть на столе так, чтобы лицевая сторона печаталась без следов от поддержек.',
+        adv4: '<strong>Подходит и для SLA/DLP-принтеров:</strong> печатайте части разной смолой или удобно красьте детали аэрографом отдельно до сборки.',
+        h2_3: 'Как разделить любую модель по цветам за 4 шага',
+        p3: 'Раньше разрезание органической STL-модели по цветам означало часы ручных булевых операций в Blender или ZBrush. В MeshRipper X весь процесс занимает пару минут прямо в браузере:',
+        s1: '<strong>Загрузите STL или раскрашенный 3MF:</strong> откройте <span class="kbd">.stl</span> для раскраски с нуля или импортируйте <span class="kbd">.3mf</span>, уже раскрашенный в Bambu Studio, OrcaSlicer или PrusaSlicer.',
+        s2: '<strong>Быстро отметьте цветовые зоны:</strong> используйте <strong>Smart Fill</strong> (заливка по углам нормалей), <strong>заливку островов</strong> и 3D-кисть (до 12 цветов).',
+        s3: '<strong>Добавьте замковые швы и штифты:</strong> включите сглаживание границы, задайте зазор (<span class="kbd">0.15–0.20 мм</span> для FDM) и автоматическую генерацию штифтов и пазов.',
+        s4: '<strong>Экспортируйте и печатайте по цветам:</strong> скачайте ZIP с замкнутыми бинарными <span class="kbd">.stl</span>, разложите каждый цвет на отдельный стол в слайсере и печатайте без отходов.',
+        cta_title: 'Попробуйте цветную печать без отходов',
+        cta_desc: 'MeshRipper X полностью бесплатен и работает локально в браузере — без регистрации, облаков и Blender.',
+        cta_web: 'Открыть MeshRipper X в браузере →',
+        cta_chrome: 'Установить в Chrome (Бесплатно)',
+        footer_g1: 'Разделить раскрашенный 3MF',
+        footer_g3: 'Резка STL со штифтами',
+        footer_privacy: 'Приватность',
+      },
+    });
+    window.I18N.init();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b379332b94f84325a83b1bab42e145f4"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
