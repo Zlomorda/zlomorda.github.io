@@ -394,6 +394,10 @@
   gap: 14px;
 }
 
+.guides-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
 .guide-card {
   display: flex;
   flex-direction: column;
@@ -433,7 +437,8 @@
 }
 
 @media (max-width: 760px) {
-  .guides-grid {
+  .guides-grid,
+  .guides-grid-2 {
     grid-template-columns: 1fr;
   }
 }
