@@ -56,6 +56,7 @@
           </button>
           <div id="projects-dropdown-menu" class="dropdown-menu" role="menu"></div>
         </div>
+        <a href="./blog/" class="nav-link" data-i18n="nav_blog">Blog</a>
         <a href="./privacy/" class="nav-link hide-mobile" data-i18n="footer_privacy">Privacy</a>
         <a href="https://www.youtube.com/@layerandlayer" target="_blank" rel="noopener noreferrer" class="nav-link hide-mobile">YouTube</a>
         <div class="lang-switch" role="group" aria-label="Language">
@@ -93,6 +94,16 @@
         <div id="projects-list" class="projects-list"></div>
       </div>
     </section>
+
+    <section class="hub-blog">
+      <div class="container">
+        <div class="section-header-row">
+          <p class="section-label" data-i18n="blog_label">Devlog &amp; News</p>
+          <a href="./blog/" class="section-more" data-i18n="blog_all">All posts →</a>
+        </div>
+        <div id="home-blog-list" class="home-blog-list"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -100,6 +111,7 @@
       <span>Zlomorda</span>
       <div class="footer-links">
         <a href="./stlker/">STLker Desktop</a>
+        <a href="./blog/" data-i18n="nav_blog">Blog</a>
         <a href="https://www.reddit.com/r/Zlomorda/" target="_blank" rel="noopener noreferrer">Reddit</a>
         <a href="https://t.me/Zlomorda" target="_blank" rel="noopener noreferrer">Telegram</a>
         <a href="https://www.youtube.com/@layerandlayer" target="_blank" rel="noopener noreferrer">YouTube</a>
@@ -111,14 +123,18 @@
 
   <script src="./assets/js/i18n.js"></script>
   <script src="./assets/js/projects.js"></script>
+  <script src="./assets/js/blog.js"></script>
   <script>
     window.I18N.register({
       en: {
         page_title: 'Zlomorda — Desktop Software & 3D Tools',
         nav_projects: 'Projects',
+        nav_blog: 'Blog',
         hero_title: 'Software & tools for 3D printing.',
         hero_sub: 'Fast, offline Windows applications built without subscriptions or bloat.',
         projects_label: 'Projects',
+        blog_label: 'Devlog & News',
+        blog_all: 'All posts →',
         about_label: 'About',
         about_text: '3D printing enthusiast and creator of the Layer & Layer YouTube channel. In my spare time (what little of it there is), I build simple, practical software for 3D printing so everyday work with models feels fast and effortless.',
         btn_boosty: 'Support on Boosty',
@@ -127,9 +143,12 @@
       ru: {
         page_title: 'Zlomorda — Программы и инструменты для 3D-печати',
         nav_projects: 'Проекты',
+        nav_blog: 'Блог',
         hero_title: 'Программы и инструменты для 3D-печати.',
         hero_sub: 'Быстрые офлайн-приложения для Windows без подписок и лишней нагрузки.',
         projects_label: 'Проекты',
+        blog_label: 'Девлог и новости',
+        blog_all: 'Все записи →',
         about_label: 'Обо мне',
         about_text: 'Энтузиаст 3D-печати и автор YouTube-канала Layer & Layer. В свободное время (которого не так много) делаю простые и удобные программы для 3D-печати — чтобы работа с моделями была лёгкой и без лишней возни.',
         btn_boosty: 'Поддержать на Boosty',

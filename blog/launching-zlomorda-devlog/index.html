@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-title-key="page_title" data-root="../.." data-post="launching-zlomorda-devlog">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Launching the Zlomorda Devlog — Zlomorda</title>
+  <meta name="description" content="A dedicated place for release notes, development logs, and project updates across STLker Desktop, STLker Web, and MeshRipper X." />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://zlomorda.net/blog/launching-zlomorda-devlog/" />
+  <meta property="og:title" content="Launching the Zlomorda Devlog" />
+  <meta property="og:description" content="A dedicated place for release notes, development logs, and project updates across STLker Desktop, STLker Web, and MeshRipper X." />
+  <meta property="og:image" content="https://zlomorda.net/stlker/img/cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="canonical" href="https://zlomorda.net/blog/launching-zlomorda-devlog/" />
+  <link rel="icon" type="image/jpeg" href="../../stlker/img/logo.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Launching the Zlomorda Devlog",
+    "description": "A dedicated place for release notes, development logs, and project updates across STLker Desktop, STLker Web, and MeshRipper X.",
+    "image": "https://zlomorda.net/stlker/img/cover.jpg",
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "url": "https://zlomorda.net/blog/launching-zlomorda-devlog/",
+    "author": {
+      "@type": "Person",
+      "name": "Zlomorda",
+      "url": "https://zlomorda.net/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Zlomorda",
+      "url": "https://zlomorda.net/"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../../assets/css/theme.css" />
+  <link rel="stylesheet" href="../../assets/css/blog.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a href="../../" class="nav-link hide-mobile">← Zlomorda</a>
+        <span class="brand-sep hide-mobile">/</span>
+        <a href="../" class="brand" data-i18n="nav_blog">Blog</a>
+      </div>
+
+      <div class="topbar-right">
+        <div class="nav-dropdown">
+          <button type="button" class="dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            <span data-i18n="nav_projects">Projects</span>
+            <svg class="dropdown-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="projects-dropdown-menu" class="dropdown-menu" role="menu"></div>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="ru" aria-pressed="false">RU</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <article class="post-wrap">
+        <a href="../" class="post-back" data-i18n="back_blog">← All posts</a>
+
+        <div class="post-meta-bar">
+          <span class="post-badge" data-i18n="badge_news">News</span>
+          <time datetime="2026-12-26" data-i18n="post_date">Dec 26, 2026</time>
+          <span>·</span>
+          <span data-i18n="read_time">2 min read</span>
+        </div>
+
+        <h1 data-i18n="h1">Launching the Zlomorda Devlog</h1>
+
+        <p class="post-lead" data-i18n="lead">
+          Until now, updates and technical notes about my 3D printing tools lived scattered across Telegram, Reddit, and short release notes. Starting today, all devlogs and project news have a permanent home right here on zlomorda.net.
+        </p>
+
+        <div class="post-body">
+          <h2 data-i18n="s1_h">What will be posted here</h2>
+          <p data-i18n="s1_p">
+            This blog is strictly focused on software development and project updates — no filler posts or generic news. Expect:
+          </p>
+          <ul>
+            <li data-i18n-html="s1_l1"><strong>Release notes</strong> — clear breakdowns of what changed in each version of STLker Desktop, STLker Web, and MeshRipper X.</li>
+            <li data-i18n-html="s1_l2"><strong>Devlogs</strong> — behind-the-scenes notes on tricky problems: parsing CAD and 3MF formats locally, mesh splitting with interlocking seams, keeping native Windows apps fast and tiny.</li>
+            <li data-i18n-html="s1_l3"><strong>Project announcements</strong> — early previews of new features and upcoming tools.</li>
+          </ul>
+
+          <h2 data-i18n="s2_h">Where the projects stand today</h2>
+          <ul>
+            <li data-i18n-html="s2_l1"><strong><a href="../../stlker/">STLker Desktop</a> (v1.0.1)</strong> — native 6.8 MB offline 3D model explorer and dual-pane file manager for Windows supporting 16+ 3D and CAD formats.</li>
+            <li data-i18n-html="s2_l2"><strong><a href="../../stlker-web/">STLker Web</a> (Free Trial)</strong> — browser-based local companion so anyone can test folder browsing, STEP/3MF/G-code viewing, and thumbnails with zero installation.</li>
+            <li data-i18n-html="s2_l3"><strong><a href="../../meshripper-x/">MeshRipper X</a> (v1.1.0)</strong> — free offline Chrome extension and web tool for splitting STL and painted 3MF models by color with interlocking seams and alignment pins.</li>
+          </ul>
+
+          <h2 data-i18n="s3_h">Follow &amp; send feedback</h2>
+          <p data-i18n-html="s3_p">
+            If you run into a bug, have a feature idea, or want to discuss a devlog post, drop a message in <a href="https://www.reddit.com/r/Zlomorda/" target="_blank" rel="noopener noreferrer">r/Zlomorda</a> or Telegram (<a href="https://t.me/Zlomorda" target="_blank" rel="noopener noreferrer">@Zlomorda</a>). Video walkthroughs and 3D printing experiments continue on <a href="https://www.youtube.com/@layerandlayer" target="_blank" rel="noopener noreferrer">YouTube (@layerandlayer)</a>.
+          </p>
+        </div>
+
+        <nav id="post-nav" class="post-nav" aria-label="Post navigation"></nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Zlomorda</span>
+      <div class="footer-links">
+        <a href="../../" data-i18n="footer_all">All Projects</a>
+        <a href="../" data-i18n="nav_blog">Blog</a>
+        <a href="https://www.reddit.com/r/Zlomorda/" target="_blank" rel="noopener noreferrer">Reddit</a>
+        <a href="https://t.me/Zlomorda" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://www.youtube.com/@layerandlayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="../../privacy/" data-i18n="footer_privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/projects.js"></script>
+  <script src="../../assets/js/blog.js"></script>
+  <script>
+    window.I18N.register({
+      en: {
+        page_title: 'Launching the Zlomorda Devlog — Zlomorda',
+        nav_blog: 'Blog',
+        nav_projects: 'Projects',
+        back_blog: '← All posts',
+        badge_news: 'News',
+        post_date: 'Dec 26, 2026',
+        read_time: '2 min read',
+        h1: 'Launching the Zlomorda Devlog',
+        lead: 'Until now, updates and technical notes about my 3D printing tools lived scattered across Telegram, Reddit, and short release notes. Starting today, all devlogs and project news have a permanent home right here on zlomorda.net.',
+        s1_h: 'What will be posted here',
+        s1_p: 'This blog is strictly focused on software development and project updates — no filler posts or generic news. Expect:',
+        s1_l1: '<strong>Release notes</strong> — clear breakdowns of what changed in each version of STLker Desktop, STLker Web, and MeshRipper X.',
+        s1_l2: '<strong>Devlogs</strong> — behind-the-scenes notes on tricky problems: parsing CAD and 3MF formats locally, mesh splitting with interlocking seams, keeping native Windows apps fast and tiny.',
+        s1_l3: '<strong>Project announcements</strong> — early previews of new features and upcoming tools.',
+        s2_h: 'Where the projects stand today',
+        s2_l1: '<strong><a href="../../stlker/">STLker Desktop</a> (v1.0.1)</strong> — native 6.8 MB offline 3D model explorer and dual-pane file manager for Windows supporting 16+ 3D and CAD formats.',
+        s2_l2: '<strong><a href="../../stlker-web/">STLker Web</a> (Free Trial)</strong> — browser-based local companion so anyone can test folder browsing, STEP/3MF/G-code viewing, and thumbnails with zero installation.',
+        s2_l3: '<strong><a href="../../meshripper-x/">MeshRipper X</a> (v1.1.0)</strong> — free offline Chrome extension and web tool for splitting STL and painted 3MF models by color with interlocking seams and alignment pins.',
+        s3_h: 'Follow & send feedback',
+        s3_p: 'If you run into a bug, have a feature idea, or want to discuss a devlog post, drop a message in <a href="https://www.reddit.com/r/Zlomorda/" target="_blank" rel="noopener noreferrer">r/Zlomorda</a> or Telegram (<a href="https://t.me/Zlomorda" target="_blank" rel="noopener noreferrer">@Zlomorda</a>). Video walkthroughs and 3D printing experiments continue on <a href="https://www.youtube.com/@layerandlayer" target="_blank" rel="noopener noreferrer">YouTube (@layerandlayer)</a>.',
+        footer_all: 'All Projects',
+        footer_privacy: 'Privacy',
+      },
+      ru: {
+        page_title: 'Запускаем девлог Zlomorda — Zlomorda',
+        nav_blog: 'Блог',
+        nav_projects: 'Проекты',
+        back_blog: '← Все записи',
+        badge_news: 'Новости',
+        post_date: '26 дек. 2026 г.',
+        read_time: '2 мин чтения',
+        h1: 'Запускаем девлог Zlomorda',
+        lead: 'Раньше новости об обновлениях и технические заметки по моим программам для 3D-печати были разбросаны по Telegram, Reddit и коротким спискам изменений. Теперь у всех девлогов и новостей по проектам есть постоянный дом прямо на zlomorda.net.',
+        s1_h: 'Что будет публиковаться в этом разделе',
+        s1_p: 'Блог посвящён исключительно разработке и новостям проектов — без воды и сторонних тем. Здесь будут выходить:',
+        s1_l1: '<strong>Списки изменений (релизы)</strong> — понятные разборы того, что появилось и исправлено в новых версиях STLker Desktop, STLker Web и MeshRipper X.',
+        s1_l2: '<strong>Девлоги</strong> — заметки о внутренней кухне: локальный парсинг CAD и 3MF, разрезка сеток со швами и штифтами, оптимизация нативного Windows-приложения под 6.8 МБ.',
+        s1_l3: '<strong>Анонсы</strong> — первые превью новых функций и будущих инструментов.',
+        s2_h: 'Текущий статус проектов',
+        s2_l1: '<strong><a href="../../stlker/">STLker Desktop</a> (v1.0.1)</strong> — быстрый офлайн-проводник 3D-моделей и двухпанельный менеджер для Windows весом 6.8 МБ с поддержкой 16+ 3D и CAD форматов.',
+        s2_l2: '<strong><a href="../../stlker-web/">STLker Web</a> (Бесплатная веб-версия)</strong> — локальный браузерный компаньон, где можно протестировать просмотр папок, STEP/3MF/G-code и превью без установки.',
+        s2_l3: '<strong><a href="../../meshripper-x/">MeshRipper X</a> (v1.1.0)</strong> — бесплатное офлайн-расширение для Chrome и веб-инструмент для разделения STL и раскрашенных 3MF по цветам со швами и штифтами.',
+        s3_h: 'Обратная связь',
+        s3_p: 'Нашли баг, есть идея новой функции или хотите обсудить запись из девлога — пишите в <a href="https://www.reddit.com/r/Zlomorda/" target="_blank" rel="noopener noreferrer">r/Zlomorda</a> или в Telegram (<a href="https://t.me/Zlomorda" target="_blank" rel="noopener noreferrer">@Zlomorda</a>). Видео и эксперименты по 3D-печати по-прежнему выходят на <a href="https://www.youtube.com/@layerandlayer" target="_blank" rel="noopener noreferrer">YouTube (@layerandlayer)</a>.',
+        footer_all: 'Все проекты',
+        footer_privacy: 'Приватность',
+      },
+    });
+    window.I18N.init();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b379332b94f84325a83b1bab42e145f4"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
