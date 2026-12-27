@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" data-title-key="page_title" data-root="../.." data-project="stlker-desktop" data-post="devlog-1-stlker-desktop-v1-1-0">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devlog #1: What's Coming in STLker Desktop v1.1.0 — Zlomorda</title>
+  <meta name="description" content="A look inside STLker Desktop v1.1.0: pinned and drag-to-reorder folders, session restore, instant multi-plate 3MF detection, print bed &amp; cost estimation, clipping planes, and tag filtering." />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://zlomorda.net/blog/devlog-1-stlker-desktop-v1-1-0/" />
+  <meta property="og:title" content="Devlog #1: What's Coming in STLker Desktop v1.1.0" />
+  <meta property="og:description" content="Smart folder sidebar, instant multi-plate .3mf detection, print bed presets with cost estimation, clipping planes, and gallery tags coming in STLker Desktop v1.1.0." />
+  <meta property="og:image" content="https://zlomorda.net/stlker/img/cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="canonical" href="https://zlomorda.net/blog/devlog-1-stlker-desktop-v1-1-0/" />
+  <link rel="icon" type="image/jpeg" href="../../stlker/img/logo.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Devlog #1: What's Coming in STLker Desktop v1.1.0",
+    "description": "A look inside STLker Desktop v1.1.0: pinned and drag-to-reorder folders, session restore, instant multi-plate 3MF detection, print bed & cost estimation, clipping planes, and tag filtering.",
+    "image": "https://zlomorda.net/stlker/img/cover.jpg",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "url": "https://zlomorda.net/blog/devlog-1-stlker-desktop-v1-1-0/",
+    "author": {
+      "@type": "Person",
+      "name": "Zlomorda",
+      "url": "https://zlomorda.net/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Zlomorda",
+      "url": "https://zlomorda.net/"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../../assets/css/theme.css" />
+  <link rel="stylesheet" href="../../assets/css/blog.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a href="../../" class="nav-link hide-mobile">← Zlomorda</a>
+        <span class="brand-sep hide-mobile">/</span>
+        <a href="../" class="brand" data-i18n="nav_blog">Blog</a>
+      </div>
+
+      <div class="topbar-right">
+        <div class="nav-dropdown">
+          <button type="button" class="dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            <span data-i18n="nav_projects">Projects</span>
+            <svg class="dropdown-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="projects-dropdown-menu" class="dropdown-menu" role="menu"></div>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="ru" aria-pressed="false">RU</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <article class="post-wrap">
+        <a href="../" class="post-back" data-i18n="back_blog">← All posts</a>
+
+        <div class="post-meta-bar">
+          <span class="post-badge" data-i18n="badge_devlog">Devlog</span>
+          <span class="post-badge">STLker Desktop</span>
+          <time datetime="2026-12-27" data-i18n="post_date">Dec 27, 2026</time>
+          <span>·</span>
+          <span data-i18n="read_time">3 min read</span>
+        </div>
+
+        <h1 data-i18n="h1">Devlog #1: What's Coming in STLker Desktop v1.1.0</h1>
+
+        <p class="post-lead" data-i18n="lead">
+          After the release of STLker Desktop 1.0 and the quick 1.0.1 patch with full English localization, we moved on to our first major update — v1.1.0. Instead of shipping a dozen tiny patches, we're bundling improvements into cohesive releases so every new version noticeably speeds up everyday work with your 3D library.
+        </p>
+
+        <div class="post-body">
+          <p data-i18n="intro">
+            Here's what's already built in development and what else is planned for v1.1.0.
+          </p>
+
+          <h2 data-i18n="s1_h">Smart Folder Sidebar</h2>
+          <p data-i18n="s1_p">
+            When a model library grows across tens of gigabytes and multiple drives, you want active projects right at your fingertips instead of hunting for them every time. In v1.1.0, the left sidebar gets a major usability upgrade:
+          </p>
+          <ul>
+            <li data-i18n-html="s1_l1"><strong>Pin Folders:</strong> pin important root folders to the top of the list so they always stay in view.</li>
+            <li data-i18n-html="s1_l2"><strong>Drag-to-Reorder:</strong> drag root folders with the mouse to arrange them in your preferred order — the layout persists across restarts.</li>
+            <li data-i18n-html="s1_l3"><strong>"Make Root Folder":</strong> promote any subfolder to a top-level root in the sidebar in one click via the context menu.</li>
+            <li data-i18n-html="s1_l4"><strong>Automatic Session Restore:</strong> on launch, STLker Desktop automatically restores your last working session right where you left off.</li>
+          </ul>
+
+          <h2 data-i18n-html="s2_h">Multi-Plate <code>.3mf</code> and <code>.gcode.3mf</code> Support</h2>
+          <p data-i18n-html="s2_p1">
+            Modern projects from Bambu Studio, OrcaSlicer, Creality Print, and QIDI Studio increasingly store multiple build plates inside a single <code>.3mf</code> file. Previously, a gallery thumbnail couldn't tell you whether a file held one part or an entire 5–10 plate kit.
+          </p>
+          <p data-i18n-html="s2_p2">
+            STLker Desktop now automatically detects the plate count inside a <code>.3mf</code> archive without decompressing heavy 3D geometry or extra images — it takes milliseconds and caches the result locally:
+          </p>
+          <ul>
+            <li data-i18n-html="s2_l1">On the model card in the gallery, a compact pill next to the format badge shows the plate count with a hover tooltip.</li>
+            <li data-i18n-html="s2_l2">In the 3D viewer, the plate count is displayed both in the window header and in the <strong>3MF Data</strong> panel.</li>
+          </ul>
+
+          <h2 data-i18n="s3_h">What Else Is Coming in v1.1.0</h2>
+          <p data-i18n="s3_p">
+            Before releasing the update, we're adding four more features:
+          </p>
+          <ul>
+            <li data-i18n-html="s3_l1"><strong>Print Bed &amp; Cost Estimation:</strong> build-plate grid with presets for popular printers (plus custom sizes), a "fits on bed" indicator, and quick part cost estimation based on your spool price.</li>
+            <li data-i18n-html="s3_l2"><strong>Multi-Slicer Selection:</strong> send a model straight to any detected slicer on your PC (FDM or SLA) from the context menu or 3D viewer.</li>
+            <li data-i18n-html="s3_l3"><strong>New 3D Viewer Tools:</strong> a Clipping Plane along the X/Y/Z axes to inspect internal cavities, plus quick camera views on keys <span class="kbd">1</span>–<span class="kbd">4</span>.</li>
+            <li data-i18n-html="s3_l4"><strong>Gallery Tagging:</strong> filter your library by tags and batch-tag multiple selected models at once.</li>
+          </ul>
+
+          <p data-i18n-html="outro">
+            The v1.1.0 update will be free for all STLker Desktop users — the app will notify you automatically as soon as the release is ready. You can follow updates and download the latest version anytime on the <a href="../../stlker/">STLker Desktop project page</a>.
+          </p>
+        </div>
+
+        <section class="post-related">
+          <div class="post-related-info">
+            <p class="post-related-label" data-i18n="rel_label">Featured Project</p>
+            <h2 class="post-related-title">STLker Desktop</h2>
+            <p class="post-related-desc" data-i18n="rel_desc">Fast 6.8 MB offline 3D &amp; CAD model explorer for Windows. One-time $17 license, free v1.x updates.</p>
+          </div>
+          <div class="post-related-actions">
+            <a href="../../stlker/" class="btn btn-secondary btn-sm" data-i18n="rel_more">Learn more →</a>
+            <a href="https://daticho4.gumroad.com/l/stlker-desktop" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="rel_buy">Buy — $17</a>
+          </div>
+        </section>
+
+        <nav id="post-nav" class="post-nav" aria-label="Post navigation"></nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Zlomorda</span>
+      <div class="footer-links">
+        <a href="../../" data-i18n="footer_all">All Projects</a>
+        <a href="../" data-i18n="nav_blog">Blog</a>
+        <a href="https://www.reddit.com/r/Zlomorda/" target="_blank" rel="noopener noreferrer">Reddit</a>
+        <a href="https://t.me/Zlomorda" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://www.youtube.com/@layerandlayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="../../privacy/" data-i18n="footer_privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/projects.js"></script>
+  <script src="../../assets/js/blog.js"></script>
+  <script>
+    window.I18N.register({
+      en: {
+        page_title: "Devlog #1: What's Coming in STLker Desktop v1.1.0 — Zlomorda",
+        nav_blog: 'Blog',
+        nav_projects: 'Projects',
+        back_blog: '← All posts',
+        badge_devlog: 'Devlog',
+        post_date: 'Dec 27, 2026',
+        read_time: '3 min read',
+        h1: "Devlog #1: What's Coming in STLker Desktop v1.1.0",
+        lead: "After the release of STLker Desktop 1.0 and the quick 1.0.1 patch with full English localization, we moved on to our first major update — v1.1.0. Instead of shipping a dozen tiny patches, we're bundling improvements into cohesive releases so every new version noticeably speeds up everyday work with your 3D library.",
+        intro: "Here's what's already built in development and what else is planned for v1.1.0.",
+        s1_h: 'Smart Folder Sidebar',
+        s1_p: 'When a model library grows across tens of gigabytes and multiple drives, you want active projects right at your fingertips instead of hunting for them every time. In v1.1.0, the left sidebar gets a major usability upgrade:',
+        s1_l1: '<strong>Pin Folders:</strong> pin important root folders to the top of the list so they always stay in view.',
+        s1_l2: '<strong>Drag-to-Reorder:</strong> drag root folders with the mouse to arrange them in your preferred order — the layout persists across restarts.',
+        s1_l3: '<strong>"Make Root Folder":</strong> promote any subfolder to a top-level root in the sidebar in one click via the context menu.',
+        s1_l4: '<strong>Automatic Session Restore:</strong> on launch, STLker Desktop automatically restores your last working session right where you left off.',
+        s2_h: 'Multi-Plate <code>.3mf</code> and <code>.gcode.3mf</code> Support',
+        s2_p1: "Modern projects from Bambu Studio, OrcaSlicer, Creality Print, and QIDI Studio increasingly store multiple build plates inside a single <code>.3mf</code> file. Previously, a gallery thumbnail couldn't tell you whether a file held one part or an entire 5–10 plate kit.",
+        s2_p2: 'STLker Desktop now automatically detects the plate count inside a <code>.3mf</code> archive without decompressing heavy 3D geometry or extra images — it takes milliseconds and caches the result locally:',
+        s2_l1: 'On the model card in the gallery, a compact pill next to the format badge shows the plate count with a hover tooltip.',
+        s2_l2: 'In the 3D viewer, the plate count is displayed both in the window header and in the <strong>3MF Data</strong> panel.',
+        s3_h: 'What Else Is Coming in v1.1.0',
+        s3_p: "Before releasing the update, we're adding four more features:",
+        s3_l1: '<strong>Print Bed &amp; Cost Estimation:</strong> build-plate grid with presets for popular printers (plus custom sizes), a "fits on bed" indicator, and quick part cost estimation based on your spool price.',
+        s3_l2: '<strong>Multi-Slicer Selection:</strong> send a model straight to any detected slicer on your PC (FDM or SLA) from the context menu or 3D viewer.',
+        s3_l3: '<strong>New 3D Viewer Tools:</strong> a Clipping Plane along the X/Y/Z axes to inspect internal cavities, plus quick camera views on keys <span class="kbd">1</span>–<span class="kbd">4</span>.',
+        s3_l4: '<strong>Gallery Tagging:</strong> filter your library by tags and batch-tag multiple selected models at once.',
+        outro: 'The v1.1.0 update will be free for all STLker Desktop users — the app will notify you automatically as soon as the release is ready. You can follow updates and download the latest version anytime on the <a href="../../stlker/">STLker Desktop project page</a>.',
+        rel_label: 'Featured Project',
+        rel_desc: 'Fast 6.8 MB offline 3D & CAD model explorer for Windows. One-time $17 license, free v1.x updates.',
+        rel_more: 'Learn more →',
+        rel_buy: 'Buy — $17',
+        footer_all: 'All Projects',
+        footer_privacy: 'Privacy',
+      },
+      ru: {
+        page_title: 'Devlog #1: Что нового готовится в STLker Desktop v1.1.0 — Zlomorda',
+        nav_blog: 'Блог',
+        nav_projects: 'Проекты',
+        back_blog: '← Все записи',
+        badge_devlog: 'Девлог',
+        post_date: '27 дек. 2026 г.',
+        read_time: '3 мин чтения',
+        h1: 'Devlog #1: Что нового готовится в STLker Desktop v1.1.0',
+        lead: 'После релиза STLker Desktop 1.0 и быстрого патча 1.0.1 с полной английской локализацией мы перешли к разработке первого крупного обновления — v1.1.0. Вместо десятка мелких обновлений решили собирать улучшения в цельные релизные пакеты, чтобы каждая новая версия заметно ускоряла повседневную работу с 3D-коллекцией.',
+        intro: 'Делимся тем, что уже готово в разработке, и что ещё войдёт в v1.1.0.',
+        s1_h: 'Умная левая панель папок',
+        s1_p: 'Когда коллекция моделей разрастается на десятки гигабайт и несколько дисков, хочется держать рабочие проекты под рукой, а не искать их каждый раз в списке. В v1.1.0 левая панель стала заметно удобнее:',
+        s1_l1: '<strong>Закрепление папок (Pin):</strong> важные корневые папки можно закрепить вверху списка, чтобы они всегда оставались на виду.',
+        s1_l2: '<strong>Изменение порядка перетаскиванием (Drag-to-Reorder):</strong> корневые папки теперь можно просто перетаскивать мышкой и расставлять в удобном вам порядке — он сохраняется между запусками.',
+        s1_l3: '<strong>«Сделать корневой папкой»:</strong> любую подпапку можно в один клик вынести в корень левой панели через контекстное меню.',
+        s1_l4: '<strong>Автовосстановление сессии:</strong> при следующем запуске STLker Desktop автоматически открывает последнюю рабочую сессию там, где вы остановились.',
+        s2_h: 'Поддержка многостоловых <code>.3mf</code> и <code>.gcode.3mf</code>',
+        s2_p1: 'Современные проекты из Bambu Studio, OrcaSlicer, Creality Print и QIDI Studio всё чаще хранят сразу несколько столов (build plates) в одном файле <code>.3mf</code>. Раньше по превью в галерее было невозможно понять, одна деталь внутри или целый набор на 5–10 столов.',
+        s2_p2: 'Теперь STLker Desktop автоматически определяет количество столов в архиве <code>.3mf</code> без распаковки тяжёлой 3D-геометрии и лишних изображений — это занимает миллисекунды, а результат сохраняется в локальный кэш:',
+        s2_l1: 'На карточке модели в галерее рядом с бейджем формата появляется компактная пилюля с количеством столов и всплывающей подсказкой.',
+        s2_l2: 'В 3D-просмотрщике количество столов отображается в шапке окна и в блоке <strong>«Данные 3MF»</strong>.',
+        s3_h: 'Что ещё войдёт в релиз v1.1.0',
+        s3_p: 'До выхода обновления мы планируем добавить ещё четыре функции:',
+        s3_l1: '<strong>Стол принтера и расчёт стоимости:</strong> сетка стола с пресетами популярных принтеров (и своим размером), индикатор «влезает на стол» и быстрая оценка стоимости детали по цене катушки.',
+        s3_l2: '<strong>Выбор из нескольких слайсеров:</strong> быстрая отправка модели в любой найденный на ПК слайсер (FDM или SLA) прямо из контекстного меню и 3D-просмотрщика.',
+        s3_l3: '<strong>Новые инструменты 3D-вьювера:</strong> плоскость сечения (Clipping Plane по осям X/Y/Z) для осмотра внутренних полостей и быстрые ракурсы камеры по клавишам <span class="kbd">1</span>–<span class="kbd">4</span>.',
+        s3_l4: '<strong>Работа с тегами в галерее:</strong> фильтрация коллекции по тегам и массовое тегирование сразу нескольких выбранных моделей.',
+        outro: 'Обновление v1.1.0 будет бесплатным для всех пользователей STLker Desktop — приложение само сообщит о выходе новой версии, как только релиз будет готов. Следить за новостями и скачать актуальную версию всегда можно на <a href="../../stlker/">сайте проекта</a>.',
+        rel_label: 'Проект из записи',
+        rel_desc: 'Быстрый офлайн-проводник 3D и CAD моделей для Windows (6.8 МБ). Разовая покупка $17, все обновления v1.x бесплатны.',
+        rel_more: 'Подробнее →',
+        rel_buy: 'Купить — $17',
+        footer_all: 'Все проекты',
+        footer_privacy: 'Приватность',
+      },
+    });
+    window.I18N.init();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b379332b94f84325a83b1bab42e145f4"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

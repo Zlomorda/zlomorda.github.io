@@ -11,6 +11,23 @@
 
 window.BLOG_POSTS = [
   {
+    slug: 'devlog-1-stlker-desktop-v1-1-0',
+    date: '2026-12-27',
+    project: 'stlker-desktop',
+    projectLabel: { en: 'STLker Desktop', ru: 'STLker Desktop' },
+    tag: 'devlog',
+    tagLabel: { en: 'Devlog', ru: 'Девлог' },
+    title: {
+      en: "Devlog #1: What's Coming in STLker Desktop v1.1.0",
+      ru: 'Devlog #1: Что нового готовится в STLker Desktop v1.1.0',
+    },
+    summary: {
+      en: 'Smart folder sidebar (pin, drag-to-reorder, session restore), instant multi-plate .3mf detection, print bed & cost estimation, clipping planes, and gallery tags.',
+      ru: 'Умная панель папок (закрепление, перетаскивание, автовосстановление сессии), мгновенное определение многостоловых .3mf, стол принтера с расчётом стоимости, сечения в 3D-вьювере и теги.',
+    },
+    readTime: { en: '3 min read', ru: '3 мин чтения' },
+  },
+  {
     slug: 'launching-zlomorda-devlog',
     date: '2026-12-26',
     project: 'news',
