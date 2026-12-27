@@ -11,6 +11,23 @@
 
 window.BLOG_POSTS = [
   {
+    slug: 'stlker-desktop-v1-1-0',
+    date: '2026-12-27',
+    project: 'stlker-desktop',
+    projectLabel: { en: 'STLker Desktop', ru: 'STLker Desktop' },
+    tag: 'release',
+    tagLabel: { en: 'Release', ru: 'Релиз' },
+    title: {
+      en: 'STLker Desktop v1.1.0: Build Plate Grid, 3MF Colors, ViewCube & Tags',
+      ru: 'STLker Desktop v1.1.0: стол принтера, цвета 3MF, ViewCube и теги',
+    },
+    summary: {
+      en: 'Our biggest update yet: true-scale printer build plate grid, 3D ViewCube, multi-plate .3mf with full color rendering, multi-slicer & Blender auto-import, gallery tags, and smarter folder sidebar.',
+      ru: 'Самое крупное обновление: сетка стола принтера в реальном масштабе, 3D ViewCube, многостоловые .3mf с полным рендерингом цветов, несколько слайсеров с автоимпортом в Blender, теги и умная панель папок.',
+    },
+    readTime: { en: '3 min read', ru: '3 мин чтения' },
+  },
+  {
     slug: 'devlog-1-stlker-desktop-v1-1-0',
     date: '2026-12-27',
     project: 'stlker-desktop',

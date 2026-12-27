@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-title-key="page_title" data-root="../.." data-project="stlker-desktop" data-post="stlker-desktop-v1-1-0">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STLker Desktop v1.1.0: Build Plate Grid, 3MF Colors, ViewCube &amp; Tags — Zlomorda</title>
+  <meta name="description" content="STLker Desktop v1.1.0 is live: true-scale printer build plate grid, 3D ViewCube, multi-plate .3mf with full color rendering, multi-slicer &amp; Blender auto-import, gallery tags, and smarter folder sidebar." />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://zlomorda.net/blog/stlker-desktop-v1-1-0/" />
+  <meta property="og:title" content="STLker Desktop v1.1.0: Build Plate Grid, 3MF Colors, ViewCube &amp; Tags" />
+  <meta property="og:description" content="Our biggest update yet: true-scale build plate grid, 3D ViewCube, multi-plate .3mf &amp; full color rendering, multiple slicers with Blender auto-import, gallery tags, and smarter folder sidebar." />
+  <meta property="og:image" content="https://zlomorda.net/stlker/img/cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="canonical" href="https://zlomorda.net/blog/stlker-desktop-v1-1-0/" />
+  <link rel="icon" type="image/jpeg" href="../../stlker/img/logo.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "STLker Desktop v1.1.0: Build Plate Grid, 3MF Colors, ViewCube & Tags",
+    "description": "STLker Desktop v1.1.0 is live: true-scale printer build plate grid, 3D ViewCube, multi-plate .3mf with full color rendering, multi-slicer & Blender auto-import, gallery tags, and smarter folder sidebar.",
+    "image": "https://zlomorda.net/stlker/img/cover.jpg",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "url": "https://zlomorda.net/blog/stlker-desktop-v1-1-0/",
+    "author": {
+      "@type": "Person",
+      "name": "Zlomorda",
+      "url": "https://zlomorda.net/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Zlomorda",
+      "url": "https://zlomorda.net/"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../../assets/css/theme.css" />
+  <link rel="stylesheet" href="../../assets/css/blog.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a href="../../" class="nav-link hide-mobile">← Zlomorda</a>
+        <span class="brand-sep hide-mobile">/</span>
+        <a href="../" class="brand" data-i18n="nav_blog">Blog</a>
+      </div>
+
+      <div class="topbar-right">
+        <div class="nav-dropdown">
+          <button type="button" class="dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            <span data-i18n="nav_projects">Projects</span>
+            <svg class="dropdown-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="projects-dropdown-menu" class="dropdown-menu" role="menu"></div>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="ru" aria-pressed="false">RU</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <article class="post-wrap">
+        <a href="../" class="post-back" data-i18n="back_blog">← All posts</a>
+
+        <div class="post-meta-bar">
+          <span class="post-badge post-badge--release" data-i18n="badge_release">Release</span>
+          <span class="post-badge">STLker Desktop</span>
+          <time datetime="2026-12-27" data-i18n="post_date">Dec 27, 2026</time>
+          <span>·</span>
+          <span data-i18n="read_time">3 min read</span>
+        </div>
+
+        <h1 data-i18n="h1">STLker Desktop v1.1.0: Build Plate Grid, 3MF Colors, ViewCube &amp; Tags</h1>
+
+        <p class="post-lead" data-i18n-html="lead">
+          STLker Desktop v1.1.0 is now live and ready to download in your <a href="https://app.gumroad.com/library" target="_blank" rel="noopener noreferrer">Gumroad Library</a>. This is our biggest update yet, packed with the most requested 3D viewer and workflow upgrades.
+        </p>
+
+        <div class="post-body">
+          <h2 data-i18n="s1_h">True-Scale Printer Build Plate &amp; 3D ViewCube</h2>
+          <ul>
+            <li data-i18n-html="s1_l1"><strong>True-scale build plate grid:</strong> visualize your models on a 10/50 mm grid with popular printer presets or custom X × Y × Z dimensions — immediately see if a part fits your bed.</li>
+            <li data-i18n-html="s1_l2"><strong>Interactive 3D ViewCube &amp; quick camera presets:</strong> Tinkercad-style 3D ViewCube plus instant camera views on keys <span class="kbd">1</span>–<span class="kbd">4</span> (Iso, Front, Side, Top).</li>
+            <li data-i18n-html="s1_l3"><strong>Flexible 3D viewer layout:</strong> the 3D viewer window can now be dragged, resized, and its side panel width adjusted freely.</li>
+          </ul>
+
+          <h2 data-i18n-html="s2_h">Multi-Plate <code>.3MF</code> &amp; Full 3MF Color Rendering</h2>
+          <ul>
+            <li data-i18n-html="s2_l1"><strong>Multi-plate navigation:</strong> plate count badges right on gallery cards and a per-plate selector inside the 3D viewer.</li>
+            <li data-i18n-html="s2_l2"><strong>Full 3MF color fidelity:</strong> accurate rendering of filament palettes, extruder/part colors, multi-color painted faces (<code>paint_color</code>), and standard 3MF materials.</li>
+            <li data-i18n-html="s2_l3"><strong>Orientation &amp; thumbnail fixes:</strong> fixed <code>.STL</code> orientation (Z-up → Y-up) and improved embedded thumbnail extraction for Autodesk Fusion (<code>.f3d</code>) projects.</li>
+          </ul>
+
+          <h2 data-i18n="s3_h">Multiple Slicers &amp; 3D Editors (with Blender Auto-Import)</h2>
+          <ul>
+            <li data-i18n-html="s3_l1"><strong>Pick any detected app:</strong> send models to any detected FDM/SLA slicer or 3D editor / CAD app right from gallery cards, the context menu, or the 3D viewer.</li>
+            <li data-i18n-html="s3_l2"><strong>Blender auto-import &amp; custom paths:</strong> automatic model import into Blender (STL, OBJ, FBX, GLB, PLY) plus custom <code>.exe</code> path overrides.</li>
+          </ul>
+
+          <h2 data-i18n="s4_h">Gallery Tags &amp; Smarter Folder Sidebar</h2>
+          <ul>
+            <li data-i18n-html="s4_l1"><strong>Gallery tags &amp; batch tagging:</strong> new toolbar Tags filter with multi-tag selection (AND / OR modes + tag search) and a batch-tagging dialog for selected models.</li>
+            <li data-i18n-html="s4_l2"><strong>Smarter folder sidebar:</strong> pin root folders to the top of the sidebar, drag-to-reorder them, promote any subfolder to a root, and auto-restore your last session.</li>
+            <li data-i18n-html="s4_l3"><strong>Redesigned User Guide:</strong> a clean, updated User Guide covering all features in English and Russian.</li>
+          </ul>
+
+          <p data-i18n-html="outro">
+            Update v1.1.0 is free for all existing STLker Desktop users — grab the latest build from your <a href="https://app.gumroad.com/library" target="_blank" rel="noopener noreferrer">Gumroad Library</a>, or learn more on the <a href="../../stlker/">STLker Desktop page</a>.
+          </p>
+        </div>
+
+        <section class="post-related">
+          <div class="post-related-info">
+            <p class="post-related-label" data-i18n="rel_label">Featured Project</p>
+            <h2 class="post-related-title">STLker Desktop · v1.1.0</h2>
+            <p class="post-related-desc" data-i18n="rel_desc">Fast 6.8 MB offline 3D &amp; CAD model explorer for Windows. One-time $17 license, free v1.x updates.</p>
+          </div>
+          <div class="post-related-actions">
+            <a href="../../stlker/" class="btn btn-secondary btn-sm" data-i18n="rel_more">Learn more →</a>
+            <a href="https://daticho4.gumroad.com/l/stlker-desktop" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="rel_buy">Buy — $17</a>
+          </div>
+        </section>
+
+        <nav id="post-nav" class="post-nav" aria-label="Post navigation"></nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Zlomorda</span>
+      <div class="footer-links">
+        <a href="../../" data-i18n="footer_all">All Projects</a>
+        <a href="../" data-i18n="nav_blog">Blog</a>
+        <a href="https://www.reddit.com/r/Zlomorda/" target="_blank" rel="noopener noreferrer">Reddit</a>
+        <a href="https://t.me/Zlomorda" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://www.youtube.com/@layerandlayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="../../privacy/" data-i18n="footer_privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/projects.js"></script>
+  <script src="../../assets/js/blog.js"></script>
+  <script>
+    window.I18N.register({
+      en: {
+        page_title: 'STLker Desktop v1.1.0: Build Plate Grid, 3MF Colors, ViewCube & Tags — Zlomorda',
+        nav_blog: 'Blog',
+        nav_projects: 'Projects',
+        back_blog: '← All posts',
+        badge_release: 'Release',
+        post_date: 'Dec 27, 2026',
+        read_time: '3 min read',
+        h1: 'STLker Desktop v1.1.0: Build Plate Grid, 3MF Colors, ViewCube & Tags',
+        lead: 'STLker Desktop v1.1.0 is now live and ready to download in your <a href="https://app.gumroad.com/library" target="_blank" rel="noopener noreferrer">Gumroad Library</a>. This is our biggest update yet, packed with the most requested 3D viewer and workflow upgrades.',
+        s1_h: 'True-Scale Printer Build Plate & 3D ViewCube',
+        s1_l1: '<strong>True-scale build plate grid:</strong> visualize your models on a 10/50 mm grid with popular printer presets or custom X × Y × Z dimensions — immediately see if a part fits your bed.',
+        s1_l2: '<strong>Interactive 3D ViewCube &amp; quick camera presets:</strong> Tinkercad-style 3D ViewCube plus instant camera views on keys <span class="kbd">1</span>–<span class="kbd">4</span> (Iso, Front, Side, Top).',
+        s1_l3: '<strong>Flexible 3D viewer layout:</strong> the 3D viewer window can now be dragged, resized, and its side panel width adjusted freely.',
+        s2_h: 'Multi-Plate <code>.3MF</code> &amp; Full 3MF Color Rendering',
+        s2_l1: '<strong>Multi-plate navigation:</strong> plate count badges right on gallery cards and a per-plate selector inside the 3D viewer.',
+        s2_l2: '<strong>Full 3MF color fidelity:</strong> accurate rendering of filament palettes, extruder/part colors, multi-color painted faces (<code>paint_color</code>), and standard 3MF materials.',
+        s2_l3: '<strong>Orientation &amp; thumbnail fixes:</strong> fixed <code>.STL</code> orientation (Z-up → Y-up) and improved embedded thumbnail extraction for Autodesk Fusion (<code>.f3d</code>) projects.',
+        s3_h: 'Multiple Slicers & 3D Editors (with Blender Auto-Import)',
+        s3_l1: '<strong>Pick any detected app:</strong> send models to any detected FDM/SLA slicer or 3D editor / CAD app right from gallery cards, the context menu, or the 3D viewer.',
+        s3_l2: '<strong>Blender auto-import &amp; custom paths:</strong> automatic model import into Blender (STL, OBJ, FBX, GLB, PLY) plus custom <code>.exe</code> path overrides.',
+        s4_h: 'Gallery Tags & Smarter Folder Sidebar',
+        s4_l1: '<strong>Gallery tags &amp; batch tagging:</strong> new toolbar Tags filter with multi-tag selection (AND / OR modes + tag search) and a batch-tagging dialog for selected models.',
+        s4_l2: '<strong>Smarter folder sidebar:</strong> pin root folders to the top of the sidebar, drag-to-reorder them, promote any subfolder to a root, and auto-restore your last session.',
+        s4_l3: '<strong>Redesigned User Guide:</strong> a clean, updated User Guide covering all features in English and Russian.',
+        outro: 'Update v1.1.0 is free for all existing STLker Desktop users — grab the latest build from your <a href="https://app.gumroad.com/library" target="_blank" rel="noopener noreferrer">Gumroad Library</a>, or learn more on the <a href="../../stlker/">STLker Desktop page</a>.',
+        rel_label: 'Featured Project',
+        rel_desc: 'Fast 6.8 MB offline 3D & CAD model explorer for Windows. One-time $17 license, free v1.x updates.',
+        rel_more: 'Learn more →',
+        rel_buy: 'Buy — $17',
+        footer_all: 'All Projects',
+        footer_privacy: 'Privacy',
+      },
+      ru: {
+        page_title: 'STLker Desktop v1.1.0: стол принтера, цвета 3MF, ViewCube и теги — Zlomorda',
+        nav_blog: 'Блог',
+        nav_projects: 'Проекты',
+        back_blog: '← Все записи',
+        badge_release: 'Релиз',
+        post_date: '27 дек. 2026 г.',
+        read_time: '3 мин чтения',
+        h1: 'STLker Desktop v1.1.0: стол принтера, цвета 3MF, ViewCube и теги',
+        lead: 'STLker Desktop v1.1.0 уже вышел и доступен для скачивания в вашей <a href="https://app.gumroad.com/library" target="_blank" rel="noopener noreferrer">библиотеке Gumroad</a>. Это наше самое крупное обновление на сегодня — с самыми востребованными улучшениями 3D-вьювера и рабочего процесса.',
+        s1_h: 'Стол принтера в реальном масштабе и 3D ViewCube',
+        s1_l1: '<strong>Сетка стола в реальном масштабе:</strong> просмотр моделей на сетке 10/50 мм с пресетами популярных принтеров или своими размерами X × Y × Z — сразу видно, помещается ли деталь на стол.',
+        s1_l2: '<strong>Интерактивный 3D ViewCube и быстрые ракурсы:</strong> куб ориентации в стиле Tinkercad и мгновенное переключение камеры по клавишам <span class="kbd">1</span>–<span class="kbd">4</span> (Изометрия, Спереди, Сбоку, Сверху).',
+        s1_l3: '<strong>Свободная компоновка 3D-вьювера:</strong> окно просмотрщика теперь можно перетаскивать, изменять его размер и свободно регулировать ширину боковой панели.',
+        s2_h: 'Многостоловые <code>.3MF</code> и полный рендеринг цветов 3MF',
+        s2_l1: '<strong>Навигация по столам:</strong> бейджи количества столов прямо на карточках галереи и переключатель столов внутри 3D-вьювера.',
+        s2_l2: '<strong>Точная цветопередача 3MF:</strong> корректное отображение палитр филаментов, цветов экструдеров и деталей, раскрашенных граней (<code>paint_color</code>) и стандартных материалов 3MF.',
+        s2_l3: '<strong>Исправления ориентации и превью:</strong> исправлена ориентация <code>.STL</code> (Z-up → Y-up) и улучшено извлечение встроенных миниатюр для проектов Autodesk Fusion (<code>.f3d</code>).',
+        s3_h: 'Несколько слайсеров и 3D-редакторов (с автоимпортом в Blender)',
+        s3_l1: '<strong>Выбор любого найденного приложения:</strong> отправка моделей в любой обнаруженный FDM/SLA слайсер или 3D/CAD-редактор прямо с карточки, из контекстного меню или 3D-вьювера.',
+        s3_l2: '<strong>Автоимпорт в Blender и свои пути:</strong> автоматический импорт моделей в Blender (STL, OBJ, FBX, GLB, PLY) плюс ручное указание путей к любым <code>.exe</code>.',
+        s4_h: 'Теги в галерее и умная панель папок',
+        s4_l1: '<strong>Теги и массовое тегирование:</strong> новый фильтр тегов на панели инструментов с мультивыбором (режимы И / ИЛИ + поиск по тегам) и окно массового тегирования выбранных моделей.',
+        s4_l2: '<strong>Умная панель папок:</strong> закрепление корневых папок вверху списка, изменение порядка перетаскиванием, вынесение любой подпапки в корень и автовосстановление последней сессии.',
+        s4_l3: '<strong>Обновлённое руководство пользователя:</strong> переработанный чистый User Guide с описанием всех возможностей на английском и русском языках.',
+        outro: 'Обновление v1.1.0 бесплатно для всех текущих пользователей STLker Desktop — скачать свежую сборку можно в вашей <a href="https://app.gumroad.com/library" target="_blank" rel="noopener noreferrer">библиотеке Gumroad</a>, а узнать больше — на <a href="../../stlker/">странице STLker Desktop</a>.',
+        rel_label: 'Проект из записи',
+        rel_desc: 'Быстрый офлайн-проводник 3D и CAD моделей для Windows (6.8 МБ). Разовая покупка $17, все обновления v1.x бесплатны.',
+        rel_more: 'Подробнее →',
+        rel_buy: 'Купить — $17',
+        footer_all: 'Все проекты',
+        footer_privacy: 'Приватность',
+      },
+    });
+    window.I18N.init();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b379332b94f84325a83b1bab42e145f4"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
