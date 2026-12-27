@@ -1,7 +1,7 @@
 {
-  "version": "1.0.1",
+  "version": "1.1.0",
   "url": "https://app.gumroad.com/library",
   "download_url": "https://app.gumroad.com/library",
-  "notes_en": "v1.0.1: Added full English localization for all 16+ format info dialogs and format badge tooltips.",
-  "notes_ru": "v1.0.1: Добавлен полный английский перевод для справки по всем 16+ форматам файлов и всплывающих подсказок."
+  "notes_en": "v1.1.0: True-scale printer build plate, 3D ViewCube & camera presets (1-4), multi-plate 3MF & full colors, multi-slicer & 3D editor picker (with Blender auto-import), pinned/reorderable folders, gallery multi-tag filter & batch tagging, and redesigned User Guide.",
+  "notes_ru": "v1.1.0: Стол принтера в реальном масштабе, 3D-куб вида (ViewCube) и ракурсы 1–4, многостоловые 3MF и цвета, выбор нескольких слайсеров и 3D-редакторов (с автоимпортом в Blender), закрепление и сортировка папок, фильтр по тегам (И/ИЛИ) и массовое тегирование, обновлённая Справка."
 }
