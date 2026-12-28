@@ -12,11 +12,26 @@ window.PROJECTS = [
   {
     id: 'stlker-desktop',
     slug: 'stlker',
+    featured: true,
+    category: { en: 'DESKTOP APP', ru: 'ДЕСКТОП' },
     name: 'STLker Desktop',
-    version: 'v1.0.1',
+    version: 'v1.1.0',
     hasVersionJson: true,
     price: '$17',
+    priceTag: { en: '$17 ONE-TIME', ru: '$17 НАВСЕГДА' },
     specs: 'Windows 10/11 (64-bit) · 6.8 MB · 100% Offline',
+    specRows: {
+      en: [
+        ['System', 'Windows 10 / 11 (64-bit)'],
+        ['Package Size', '6.8 MB · Portable / Installer'],
+        ['Privacy', '100% Offline · No Telemetry'],
+      ],
+      ru: [
+        ['Система', 'Windows 10 / 11 (64-bit)'],
+        ['Размер', '6.8 МБ · Portable / Установщик'],
+        ['Приватность', '100% Офлайн · Без телеметрии'],
+      ],
+    },
     shortDesc: {
       en: 'Offline 3D model explorer for Windows',
       ru: 'Офлайн-проводник 3D-моделей для Windows',
@@ -34,10 +49,12 @@ window.PROJECTS = [
   {
     id: 'stlker-web',
     slug: 'stlker-web',
+    category: { en: 'BROWSER TRIAL', ru: 'ВЕБ-ВЕРСИЯ' },
     name: 'STLker Web',
     version: 'Free Trial',
     hasVersionJson: false,
     price: 'Free',
+    priceTag: { en: 'FREE', ru: 'БЕСПЛАТНО' },
     specs: 'Browser (Chrome / Edge / Brave) · 100% Local · No Install',
     shortDesc: {
       en: 'Free browser trial of STLker',
@@ -51,16 +68,18 @@ window.PROJECTS = [
     icon: 'stlker-web/img/logo.jpg',
     buyUrl: 'stlker-web/app/',
     buyIsInternal: true,
-    ctaOpen: { en: 'About Trial →', ru: 'О пробной версии →' },
-    ctaBuy: { en: 'Launch in Browser', ru: 'Запустить в браузере' },
+    ctaOpen: { en: 'About Trial', ru: 'О пробной версии' },
+    ctaBuy: { en: 'Launch in Browser →', ru: 'Запустить в браузере →' },
   },
   {
     id: 'meshripper-x',
     slug: 'meshripper-x',
+    category: { en: 'CHROME & WEB', ru: 'CHROME И ВЕБ' },
     name: 'MeshRipper X',
     version: 'v1.1.0 · Free',
     hasVersionJson: false,
     price: 'Free',
+    priceTag: { en: 'v1.1.0 · FREE', ru: 'v1.1.0 · БЕСПЛАТНО' },
     specs: 'Chrome Extension & Web · STL / 3MF · 100% Offline',
     shortDesc: {
       en: 'Split 3D models by color with seams & pins',
@@ -74,7 +93,7 @@ window.PROJECTS = [
     icon: 'meshripper-x/img/logo.png',
     buyUrl: 'https://chromewebstore.google.com/detail/ljmimfddllmgipfcbebbbepmhlapnnpm?utm_source=item-share-cb',
     ctaOpen: { en: 'Learn more →', ru: 'Подробнее →' },
-    ctaBuy: { en: 'Chrome Web Store', ru: 'Chrome Web Store' },
+    ctaBuy: { en: 'Chrome Web Store ↗', ru: 'Chrome Web Store ↗' },
   },
 ];
 
@@ -132,38 +151,90 @@ window.PROJECTS = [
     const l = lang === 'ru' ? 'ru' : 'en';
     const root = getRoot();
 
-    container.innerHTML = window.PROJECTS.map((p) => {
-      const pageHref = joinPath(root, `${p.slug}/`);
-      const imgSrc = joinPath(root, p.image);
-      const iconSrc = joinPath(root, p.icon);
-      const secondaryHref = p.buyIsInternal ? joinPath(root, p.buyUrl) : p.buyUrl;
-      const secondaryAttrs = p.buyIsInternal ? '' : 'target="_blank" rel="noopener noreferrer"';
+    const flagship = window.PROJECTS.find((p) => p.featured) || window.PROJECTS[0];
+    const others = window.PROJECTS.filter((p) => p !== flagship);
 
-      return `
-        <article class="project-row" data-project-id="${p.id}">
-          <a href="${pageHref}" class="project-thumb" aria-label="${p.name}">
-            <img src="${imgSrc}" alt="${p.name}" loading="eager" />
-          </a>
-          <div class="project-content">
+    let html = '';
+
+    if (flagship) {
+      const pageHref = joinPath(root, `${flagship.slug}/`);
+      const imgSrc = joinPath(root, flagship.image);
+      const iconSrc = joinPath(root, flagship.icon);
+      const buyHref = flagship.buyIsInternal ? joinPath(root, flagship.buyUrl) : flagship.buyUrl;
+      const buyAttrs = flagship.buyIsInternal ? '' : 'target="_blank" rel="noopener noreferrer"';
+      const rows = (flagship.specRows && flagship.specRows[l]) || [];
+      const specTableHtml = rows.length
+        ? `<table class="spec-table">${rows.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table>`
+        : '';
+
+      html += `
+        <article class="flagship" data-project-id="${flagship.id}">
+          <div class="flagship-media">
+            <a href="${pageHref}" aria-label="${flagship.name}">
+              <img src="${imgSrc}" alt="${flagship.name}" loading="eager" />
+            </a>
+          </div>
+          <div class="flagship-body">
             <div>
-              <div class="project-header">
-                <img src="${iconSrc}" alt="${p.name}" class="project-app-icon" />
-                <div class="project-title-wrap">
-                  <h2 class="project-title"><a href="${pageHref}">${p.name}</a></h2>
-                  <span class="project-meta" data-version-for="${p.id}">${p.version}</span>
-                </div>
+              <div class="proj-meta-top">
+                <span>NO. 01 · ${flagship.category ? flagship.category[l] : 'DESKTOP'}</span>
+                <span class="stamp"><span data-version-for="${flagship.id}">${flagship.version}</span> · ${flagship.priceTag ? flagship.priceTag[l] : flagship.price}</span>
               </div>
-              <p class="project-desc">${p.description[l]}</p>
-              <div class="project-specs">${p.specs}</div>
+              <div class="proj-head">
+                <img src="${iconSrc}" alt="${flagship.name}" />
+                <h2><a href="${pageHref}">${flagship.name}</a></h2>
+              </div>
+              <p class="proj-desc">${flagship.description[l]}</p>
+              ${specTableHtml}
             </div>
             <div class="project-actions">
-              <a href="${pageHref}" class="btn btn-primary">${p.ctaOpen[l]}</a>
-              <a href="${secondaryHref}" ${secondaryAttrs} class="btn btn-secondary">${p.ctaBuy[l]}</a>
+              <a href="${buyHref}" ${buyAttrs} class="btn btn-primary">${flagship.ctaBuy[l]}</a>
+              <a href="${pageHref}" class="btn btn-secondary">${flagship.ctaOpen[l]}</a>
             </div>
           </div>
         </article>
       `;
-    }).join('');
+    }
+
+    if (others.length) {
+      const cardsHtml = others
+        .map((p, idx) => {
+          const num = String(idx + 2).padStart(2, '0');
+          const pageHref = joinPath(root, `${p.slug}/`);
+          const imgSrc = joinPath(root, p.image);
+          const iconSrc = joinPath(root, p.icon);
+          const secondaryHref = p.buyIsInternal ? joinPath(root, p.buyUrl) : p.buyUrl;
+          const secondaryAttrs = p.buyIsInternal ? '' : 'target="_blank" rel="noopener noreferrer"';
+
+          return `
+            <article class="split-cell" data-project-id="${p.id}">
+              <div>
+                <div class="proj-meta-top">
+                  <span>NO. ${num} · ${p.category ? p.category[l] : 'TOOL'}</span>
+                  <span>${p.priceTag ? p.priceTag[l] : p.version}</span>
+                </div>
+                <a href="${pageHref}" class="split-thumb" aria-label="${p.name}">
+                  <img src="${imgSrc}" alt="${p.name}" loading="lazy" />
+                </a>
+                <div class="proj-head">
+                  <img src="${iconSrc}" alt="${p.name}" />
+                  <h2><a href="${pageHref}">${p.name}</a></h2>
+                </div>
+                <p class="proj-desc">${p.description[l]}</p>
+              </div>
+              <div class="project-actions">
+                <a href="${secondaryHref}" ${secondaryAttrs} class="btn btn-secondary btn-sm">${p.ctaBuy[l]}</a>
+                <a href="${pageHref}" class="btn btn-secondary btn-sm">${p.ctaOpen[l]}</a>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      html += `<div class="split-2">${cardsHtml}</div>`;
+    }
+
+    container.innerHTML = html;
 
     // Auto-sync live version from <slug>/version.json
     window.PROJECTS.forEach((p) => {

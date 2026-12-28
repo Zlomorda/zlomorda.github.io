@@ -156,20 +156,18 @@ window.BLOG_POSTS = [
 
     const l = lang === 'ru' ? 'ru' : 'en';
     const root = getRoot();
-    const latest = window.BLOG_POSTS.slice(0, 3);
+    const latest = window.BLOG_POSTS.slice(0, 4);
 
     container.innerHTML = latest
       .map((p) => {
         const href = joinPath(root, `blog/${p.slug}/`);
-        const badgeClass = p.tag === 'release' ? 'home-post-badge home-post-badge--release' : 'home-post-badge';
+        const tagClass = p.tag === 'release' ? 'l-tag l-tag--release' : 'l-tag';
         return `
-          <a href="${href}" class="home-post-card">
-            <div class="home-post-meta">
-              <span class="${badgeClass}">${p.tagLabel[l]}</span>
-              <time datetime="${p.date}">${formatDate(p.date, l)}</time>
-            </div>
-            <h3 class="home-post-title">${p.title[l]}</h3>
-            <p class="home-post-summary">${p.summary[l]}</p>
+          <a href="${href}" class="ledger-row">
+            <time class="l-date" datetime="${p.date}">${p.date}</time>
+            <span class="${tagClass}">[${p.tagLabel[l]}]</span>
+            <span class="l-title">${p.title[l]}</span>
+            <span class="l-read">${p.readTime[l]}</span>
           </a>
         `;
       })

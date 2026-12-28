@@ -1,13 +1,13 @@
 /* ==========================================================================
-   STLker Desktop — Clean Product Page Styles
+   STLker & Product Pages — Monolith Architectural Styles
    ========================================================================== */
 
 .app-icon-sm {
   width: 24px;
   height: 24px;
-  border-radius: 6px;
+  border-radius: 0;
   object-fit: cover;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-hover);
 }
 
 /* Hero */
@@ -57,11 +57,10 @@
 }
 
 .product-preview {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-hover);
+  border-radius: 0;
   overflow: hidden;
-  background: #0a0d12;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+  background: #080707;
 }
 
 .product-preview img {
@@ -74,10 +73,10 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-hover);
+  border-radius: 0;
   overflow: hidden;
-  background: #0a0d12;
+  background: #080707;
   margin-bottom: 18px;
 }
 
@@ -129,16 +128,16 @@
 /* Native Lightbox Dialog */
 .lightbox {
   padding: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: #0a0d12;
+  border: 1px solid var(--border-hover);
+  border-radius: 0;
+  background: #080707;
   max-width: min(1240px, 94vw);
   max-height: 92vh;
   overflow: hidden;
 }
 
 .lightbox::backdrop {
-  background: rgba(5, 8, 12, 0.84);
+  background: rgba(8, 7, 7, 0.88);
   backdrop-filter: blur(4px);
 }
 
@@ -375,7 +374,7 @@
 }
 
 .cmp-yes {
-  color: #34d399;
+  color: #86c98a;
   font-weight: 600;
 }
 
@@ -431,8 +430,11 @@
 }
 
 .guide-read {
-  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--accent);
 }
 

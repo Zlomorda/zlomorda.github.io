@@ -37,89 +37,93 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./assets/css/theme.css" />
   <link rel="stylesheet" href="./assets/css/home.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="topbar-left">
-        <a href="./" class="brand">Zlomorda</a>
-      </div>
-      <div class="topbar-right">
-        <div class="nav-dropdown">
-          <button type="button" class="dropdown-trigger" aria-expanded="false" aria-haspopup="true">
-            <span data-i18n="nav_projects">Projects</span>
-            <svg class="dropdown-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div id="projects-dropdown-menu" class="dropdown-menu" role="menu"></div>
+  <div class="frame">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <a href="./" class="brand"><span class="brand-dot" aria-hidden="true"></span>Zlomorda</a>
         </div>
-        <a href="./blog/" class="nav-link" data-i18n="nav_blog">Blog</a>
-        <a href="./privacy/" class="nav-link hide-mobile" data-i18n="footer_privacy">Privacy</a>
-        <a href="https://www.youtube.com/@layerandlayer" target="_blank" rel="noopener noreferrer" class="nav-link hide-mobile">YouTube</a>
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-btn" data-lang-btn="ru" aria-pressed="false">RU</button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section id="about" class="hub-intro">
-      <div class="container">
-        <div class="hub-intro-grid">
-          <img src="./assets/img/avatar.jpg" alt="Zlomorda" class="hub-avatar" />
-          <div>
-            <h1 data-i18n="hero_title">Software &amp; tools for 3D printing.</h1>
-            <p data-i18n="about_text">
-              3D printing enthusiast and creator of the Layer &amp; Layer YouTube channel. In my spare time (what little of it there is), I build simple, practical software for 3D printing so everyday work with models feels fast and effortless.
-            </p>
-            <div class="about-links">
-              <a href="https://www.youtube.com/@layerandlayer" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">YouTube (@layerandlayer)</a>
-              <a href="https://www.reddit.com/r/Zlomorda/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Reddit (r/Zlomorda)</a>
-              <a href="https://t.me/Zlomorda" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Telegram (@Zlomorda)</a>
-              <a href="https://boosty.to/layerandlayer/donate" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btn_boosty">Support on Boosty</a>
-            </div>
+        <div class="topbar-right">
+          <div class="nav-dropdown">
+            <button type="button" class="dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+              <span data-i18n="nav_projects">Projects</span>
+              <svg class="dropdown-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div id="projects-dropdown-menu" class="dropdown-menu" role="menu"></div>
+          </div>
+          <a href="./blog/" class="nav-link" data-i18n="nav_blog">Blog</a>
+          <a href="./privacy/" class="nav-link hide-mobile" data-i18n="footer_privacy">Privacy</a>
+          <a href="https://www.youtube.com/@layerandlayer" target="_blank" rel="noopener noreferrer" class="nav-link hide-mobile">YouTube</a>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang-btn="ru" aria-pressed="false">RU</button>
           </div>
         </div>
       </div>
-    </section>
+    </header>
 
-    <section class="hub-projects">
-      <div class="container">
-        <p class="section-label" data-i18n="projects_label">Projects</p>
-        <div id="projects-list" class="projects-list"></div>
-      </div>
-    </section>
-
-    <section class="hub-blog">
-      <div class="container">
-        <div class="section-header-row">
-          <p class="section-label" data-i18n="blog_label">Devlog &amp; News</p>
-          <a href="./blog/" class="section-more" data-i18n="blog_all">All posts →</a>
+    <main>
+      <section id="about" class="masthead">
+        <div class="masthead-main">
+          <div class="eyebrow" data-i18n="hero_kicker">INDEX // 3D PRINTING SOFTWARE &amp; TOOLS</div>
+          <h1 data-i18n="hero_title">Software &amp; tools for 3D printing.</h1>
+          <p data-i18n="about_text">
+            3D printing enthusiast and creator of the Layer &amp; Layer YouTube channel. In my spare time (what little of it there is), I build simple, practical software for 3D printing so everyday work with models feels fast and effortless.
+          </p>
         </div>
-        <div id="home-blog-list" class="home-blog-list"></div>
-      </div>
-    </section>
-  </main>
+        <aside class="masthead-side">
+          <div class="side-profile">
+            <img src="./assets/img/avatar.jpg" alt="Zlomorda" />
+            <div class="side-profile-info">
+              <strong>Zlomorda</strong>
+              Layer &amp; Layer
+            </div>
+          </div>
+          <div class="channel-list">
+            <a href="https://www.youtube.com/@layerandlayer" target="_blank" rel="noopener noreferrer" class="channel-item"><span>YouTube</span><span>@layerandlayer ↗</span></a>
+            <a href="https://www.reddit.com/r/Zlomorda/" target="_blank" rel="noopener noreferrer" class="channel-item"><span>Reddit</span><span>r/Zlomorda ↗</span></a>
+            <a href="https://t.me/Zlomorda" target="_blank" rel="noopener noreferrer" class="channel-item"><span>Telegram</span><span>@Zlomorda ↗</span></a>
+            <a href="https://boosty.to/layerandlayer/donate" target="_blank" rel="noopener noreferrer" class="channel-item"><span data-i18n="btn_boosty">Boosty</span><span data-i18n="boosty_action">Donate ↗</span></a>
+          </div>
+        </aside>
+      </section>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>Zlomorda</span>
-      <div class="footer-links">
-        <a href="./stlker/">STLker Desktop</a>
-        <a href="./blog/" data-i18n="nav_blog">Blog</a>
-        <a href="https://www.reddit.com/r/Zlomorda/" target="_blank" rel="noopener noreferrer">Reddit</a>
-        <a href="https://t.me/Zlomorda" target="_blank" rel="noopener noreferrer">Telegram</a>
-        <a href="https://www.youtube.com/@layerandlayer" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a href="https://boosty.to/layerandlayer/donate" target="_blank" rel="noopener noreferrer">Boosty</a>
-        <a href="./privacy/" data-i18n="footer_privacy">Privacy</a>
+      <div class="band">
+        <span><strong>01</strong> / <span data-i18n="projects_label">Flagship &amp; Tools</span></span>
+        <span>WINDOWS · CHROME · WEB</span>
       </div>
-    </div>
-  </footer>
+
+      <section id="projects-list" aria-label="Projects"></section>
+
+      <div class="band">
+        <span><strong>02</strong> / <span data-i18n="blog_label">Devlog &amp; Release Ledger</span></span>
+        <a href="./blog/" class="band-link" data-i18n="blog_all">All posts →</a>
+      </div>
+
+      <section id="home-blog-list" aria-label="Latest devlog posts"></section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>ZLOMORDA.NET</span>
+        <div class="footer-links">
+          <a href="./stlker/">STLker Desktop</a>
+          <a href="./blog/" data-i18n="nav_blog">Blog</a>
+          <a href="https://www.reddit.com/r/Zlomorda/" target="_blank" rel="noopener noreferrer">Reddit</a>
+          <a href="https://t.me/Zlomorda" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://www.youtube.com/@layerandlayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://boosty.to/layerandlayer/donate" target="_blank" rel="noopener noreferrer">Boosty</a>
+          <a href="./privacy/" data-i18n="footer_privacy">Privacy</a>
+        </div>
+      </div>
+    </footer>
+  </div>
 
   <script src="./assets/js/i18n.js"></script>
   <script src="./assets/js/projects.js"></script>
@@ -130,28 +134,28 @@
         page_title: 'Zlomorda — Desktop Software & 3D Tools',
         nav_projects: 'Projects',
         nav_blog: 'Blog',
-        hero_title: 'Software & tools for 3D printing.',
-        hero_sub: 'Fast, offline Windows applications built without subscriptions or bloat.',
-        projects_label: 'Projects',
-        blog_label: 'Devlog & News',
+        hero_kicker: 'INDEX // 3D PRINTING SOFTWARE & TOOLS',
+        hero_title: 'Practical offline software for 3D printing.',
+        projects_label: 'Flagship & Tools',
+        blog_label: 'Devlog & Release Ledger',
         blog_all: 'All posts →',
-        about_label: 'About',
         about_text: '3D printing enthusiast and creator of the Layer & Layer YouTube channel. In my spare time (what little of it there is), I build simple, practical software for 3D printing so everyday work with models feels fast and effortless.',
-        btn_boosty: 'Support on Boosty',
+        btn_boosty: 'Boosty',
+        boosty_action: 'Donate ↗',
         footer_privacy: 'Privacy',
       },
       ru: {
         page_title: 'Zlomorda — Программы и инструменты для 3D-печати',
         nav_projects: 'Проекты',
         nav_blog: 'Блог',
-        hero_title: 'Программы и инструменты для 3D-печати.',
-        hero_sub: 'Быстрые офлайн-приложения для Windows без подписок и лишней нагрузки.',
-        projects_label: 'Проекты',
-        blog_label: 'Девлог и новости',
+        hero_kicker: 'КАТАЛОГ // СОФТ И ИНСТРУМЕНТЫ ДЛЯ 3D-ПЕЧАТИ',
+        hero_title: 'Практичный офлайн-софт для 3D-печати.',
+        projects_label: 'Флагман и инструменты',
+        blog_label: 'Девлог и журнал релизов',
         blog_all: 'Все записи →',
-        about_label: 'Обо мне',
         about_text: 'Энтузиаст 3D-печати и автор YouTube-канала Layer & Layer. В свободное время (которого не так много) делаю простые и удобные программы для 3D-печати — чтобы работа с моделями была лёгкой и без лишней возни.',
-        btn_boosty: 'Поддержать на Boosty',
+        btn_boosty: 'Boosty',
+        boosty_action: 'Поддержать ↗',
         footer_privacy: 'Приватность',
       },
     });
